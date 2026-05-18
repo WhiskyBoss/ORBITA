@@ -1,0 +1,21 @@
+{
+  "name": "ORBITA — An interactive guide to the solar system",
+  "short_name": "ORBITA",
+  "description": "Eight planets. 290 moons. One interactive simulator. A calmly nerdy guide.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#050714",
+  "theme_color": "#050714",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23050714'/%3E%3Ccircle cx='96' cy='96' r='24' fill='%23f0c14a'/%3E%3Ccircle cx='96' cy='96' r='54' fill='none' stroke='%23f0c14a' stroke-width='3' opacity='0.6'/%3E%3Ccircle cx='150' cy='96' r='9' fill='%234fb8d8'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23050714'/%3E%3Ccircle cx='256' cy='256' r='64' fill='%23f0c14a'/%3E%3Ccircle cx='256' cy='256' r='144' fill='none' stroke='%23f0c14a' stroke-width='8' opacity='0.6'/%3E%3Ccircle cx='400' cy='256' r='24' fill='%234fb8d8'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

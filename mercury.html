@@ -13,12 +13,13 @@
 <nav class="nav">
   <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
     <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="sun.html">Sun</a></li>
     <li><a href="moons.html">Moons</a></li>
     <li><a href="missions.html">Missions</a></li>
-    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="sky.html">Sky tonight</a></li>
     <li><a href="compare.html">Compare</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
     <li><a href="glossary.html">Glossary</a></li>
     <li style="position: relative;">
       <input type="text" class="nav-search" placeholder="⌕ SEARCH">
@@ -98,6 +99,41 @@
     <p>
       The polar craters near Mercury's north and south poles never see direct sunlight. Their floors stay cold enough to host water ice — confirmed by MESSENGER in 2012, in deposits some of which are billions of tonnes. How did water arrive on the closest planet to the Sun? Comets and asteroid impacts, probably. The ice has survived because the floors are eternally dark.
     </p>
+
+    <div class="svg-diagram">
+      <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="merCore" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f0a868"/>
+            <stop offset="80%" stop-color="#a06848"/>
+            <stop offset="100%" stop-color="#5e3818"/>
+          </radialGradient>
+          <radialGradient id="merMantle" cx="50%" cy="50%" r="50%">
+            <stop offset="60%" stop-color="rgba(168,136,104,0)"/>
+            <stop offset="100%" stop-color="rgba(208,176,144,0.4)"/>
+          </radialGradient>
+        </defs>
+        <!-- iron core -->
+        <circle cx="200" cy="120" r="78" fill="url(#merCore)"/>
+        <!-- mantle layer -->
+        <circle cx="200" cy="120" r="98" fill="none" stroke="rgba(208,176,144,0.6)" stroke-width="2"/>
+        <!-- crust -->
+        <circle cx="200" cy="120" r="104" fill="none" stroke="rgba(184,168,140,0.8)" stroke-width="1"/>
+        <!-- annotations -->
+        <line x1="200" y1="120" x2="320" y2="60" stroke="#f0c14a" stroke-width="0.6"/>
+        <text x="324" y="58" fill="#f0c14a" font-family="JetBrains Mono, monospace" font-size="10">Iron core</text>
+        <text x="324" y="72" fill="#b8b5ac" font-family="JetBrains Mono, monospace" font-size="9">75% of radius</text>
+        <line x1="290" y1="120" x2="340" y2="130" stroke="#4fb8d8" stroke-width="0.6"/>
+        <text x="344" y="128" fill="#4fb8d8" font-family="JetBrains Mono, monospace" font-size="10">Mantle</text>
+        <text x="344" y="142" fill="#b8b5ac" font-family="JetBrains Mono, monospace" font-size="9">~400 km thick</text>
+        <line x1="200" y1="225" x2="200" y2="210" stroke="#b8b5ac" stroke-width="0.6"/>
+        <text x="200" y="238" fill="#b8b5ac" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Crust ~35 km</text>
+        <!-- scale -->
+        <line x1="20" y1="200" x2="80" y2="200" stroke="#6e6b62" stroke-width="1"/>
+        <text x="22" y="216" fill="#6e6b62" font-family="JetBrains Mono, monospace" font-size="9">~1,500 km</text>
+      </svg>
+      <div class="caption">Internal structure · iron core dominates · cross-section</div>
+    </div>
 
     <h2>The <span class="italic">Caloris Basin</span></h2>
     <p>

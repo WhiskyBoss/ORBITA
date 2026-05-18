@@ -13,12 +13,13 @@
 <nav class="nav">
   <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
     <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="sun.html">Sun</a></li>
     <li><a href="moons.html">Moons</a></li>
     <li><a href="missions.html">Missions</a></li>
-    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="sky.html">Sky tonight</a></li>
     <li><a href="compare.html">Compare</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
     <li><a href="glossary.html">Glossary</a></li>
     <li style="position: relative;">
       <input type="text" class="nav-search" placeholder="⌕ SEARCH">
@@ -90,6 +91,39 @@
     <p>
       The shape is the result of an atmospheric resonance. A polar jet stream travelling around the pole, when forced by a slower-moving counterflow at lower latitudes, can produce stable polygons; lab experiments have reproduced the effect with rotating tanks of water. The hexagon is the visible manifestation of a standing wave pattern.
     </p>
+
+    <div class="svg-diagram">
+      <svg viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Saturn body -->
+        <circle cx="160" cy="100" r="42" fill="#d8b070"/>
+        <!-- Rings: D, C, B, Cassini gap, A, F -->
+        <g fill="none" stroke-width="1.5">
+          <ellipse cx="160" cy="100" rx="58" ry="8" stroke="rgba(216,176,112,0.4)"/>
+          <ellipse cx="160" cy="100" rx="68" ry="9" stroke="rgba(216,176,112,0.6)"/>
+          <ellipse cx="160" cy="100" rx="84" ry="11" stroke="rgba(216,176,112,0.9)"/>
+          <ellipse cx="160" cy="100" rx="96" ry="13" stroke="rgba(216,176,112,0.95)"/>
+          <ellipse cx="160" cy="100" rx="108" ry="15" stroke="rgba(216,176,112,0.85)"/>
+          <ellipse cx="160" cy="100" rx="118" ry="16" stroke="rgba(216,176,112,0.4)"/>
+        </g>
+        <!-- Cassini Division -->
+        <ellipse cx="160" cy="100" rx="102" ry="14" fill="none" stroke="var(--void)" stroke-width="2"/>
+
+        <!-- Annotations -->
+        <line x1="160" y1="44" x2="160" y2="20" stroke="#f0c14a" stroke-width="0.6"/>
+        <text x="160" y="14" fill="#f0c14a" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SATURN · 60,268 km radius</text>
+
+        <line x1="278" y1="100" x2="320" y2="100" stroke="#4fb8d8" stroke-width="0.6"/>
+        <text x="324" y="98" fill="#4fb8d8" font-family="JetBrains Mono, monospace" font-size="10">Rings</text>
+        <text x="324" y="112" fill="#b8b5ac" font-family="JetBrains Mono, monospace" font-size="9">D, C, B, A, F</text>
+        <text x="324" y="125" fill="#b8b5ac" font-family="JetBrains Mono, monospace" font-size="9">282,000 km wide</text>
+        <text x="324" y="138" fill="#b8b5ac" font-family="JetBrains Mono, monospace" font-size="9">~10 m thick</text>
+
+        <line x1="262" y1="100" x2="262" y2="170" stroke="#f0c14a" stroke-width="0.6"/>
+        <text x="262" y="184" fill="#f0c14a" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Cassini Division</text>
+        <text x="262" y="196" fill="#b8b5ac" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">4,700 km gap</text>
+      </svg>
+      <div class="caption">Ring system to scale · the most extreme aspect ratio in the Solar System</div>
+    </div>
 
     <h2>The <span class="italic">moons</span></h2>
     <p>

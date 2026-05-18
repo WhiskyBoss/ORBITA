@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost in space — ORBITA</title>
+<meta name="description" content="Page not found. The page you're looking for has either drifted out of the heliosphere or never existed.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ctext x='16' y='22' font-size='14' fill='%23f0c14a' text-anchor='middle' font-family='monospace'%3E404%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<canvas class="bg-canvas"></canvas>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="sun.html">Sun</a></li>
+    <li><a href="moons.html">Moons</a></li>
+    <li><a href="missions.html">Missions</a></li>
+    <li><a href="sky.html">Sky tonight</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH" aria-label="Search">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<div class="lost-rocket"></div>
+
+<main class="lost-page">
+  <div class="lost-inner">
+    <div class="lost-glyph">404</div>
+    <h1>Lost in <span class="italic">space</span>.</h1>
+    <p>
+      The page you're looking for has either drifted out of the heliosphere, fallen into the asteroid belt, or never existed in the first place.
+    </p>
+    <p style="font-family: var(--f-mono); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--star-faint); margin-bottom: 3rem;">
+      Voyager 1 took 35 years to reach the heliopause. Allow some travel time.
+    </p>
+
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="index.html" class="btn primary">▸ Return to Earth</a>
+      <a href="simulator.html" class="btn">Open simulator</a>
+      <a href="glossary.html" class="btn">Look it up</a>
+    </div>
+
+    <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--hull); font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.2em; color: var(--star-faint); text-transform: uppercase;">
+      Last known position: <span style="color: var(--gold);">unknown</span><br>
+      Suggested action: <span style="color: var(--ice);">use search ↑</span>
+    </div>
+  </div>
+</main>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky tonight — ORBITA</title>
+<meta name="description" content="Which planets are visible tonight, computed live from Kepler elements. Solar elongation, magnitude, rise/set timing.">
+<meta property="og:title" content="Sky tonight — ORBITA">
+<meta property="og:description" content="What's visible from Earth right now, computed in your browser.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ccircle cx='10' cy='20' r='2' fill='%23f4f1e8'/%3E%3Ccircle cx='22' cy='10' r='1.5' fill='%23f4f1e8'/%3E%3Ccircle cx='25' cy='22' r='1' fill='%234fb8d8'/%3E%3Ccircle cx='14' cy='8' r='1' fill='%23f0c14a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="sun.html">Sun</a></li>
+    <li><a href="moons.html">Moons</a></li>
+    <li><a href="missions.html">Missions</a></li>
+    <li><a href="sky.html" class="is-active">Sky tonight</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH" aria-label="Search">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<main class="sky-page" id="main">
+
+  <div class="section-head left">
+    <div class="label">— Computed live · <span id="sky-date">—</span></div>
+    <h2>What's <span class="italic">visible</span><br>tonight.</h2>
+    <p>Heliocentric positions are computed from mean orbital elements at J2000, propagated to right now. Visibility is derived from each planet's solar elongation — its angular distance from the Sun as seen from Earth.</p>
+  </div>
+
+  <div class="sky-info-cards">
+    <div class="card">
+      <div class="k">— Observer epoch</div>
+      <div class="v" id="sky-epoch">—</div>
+    </div>
+    <div class="card">
+      <div class="k">— Visible planets</div>
+      <div class="v" id="sky-visible-count">—</div>
+    </div>
+    <div class="card">
+      <div class="k">— Sun is at</div>
+      <div class="v" id="sky-sun-loc">—</div>
+    </div>
+  </div>
+
+  <div class="sky-dial" id="sky-dial" aria-label="Top-down view of inner solar system">
+    <!-- orbits and markers added via JS -->
+  </div>
+
+  <p style="font-family: var(--f-mono); font-size: 0.72rem; color: var(--star-faint); text-align: center; letter-spacing: 0.2em; text-transform: uppercase; margin-top: -1rem;">
+    Top-down · north of the ecliptic · prograde anticlockwise · Earth and Sun shown
+  </p>
+
+  <div class="sky-tonight-table" id="sky-table">
+    <div class="sky-row">
+      <div class="sky-cell head">Planet</div>
+      <div class="sky-cell head">Distance · earth</div>
+      <div class="sky-cell head">Elongation</div>
+      <div class="sky-cell head">Magnitude</div>
+      <div class="sky-cell head">Visibility</div>
+    </div>
+    <!-- rows added via JS -->
+  </div>
+
+  <section style="margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--hull);">
+    <h3 style="font-family: var(--f-serif); font-size: 1.8rem; font-weight: 400; margin-bottom: 1rem;">How to <span style="font-style: italic; color: var(--gold);">read</span> the elongation.</h3>
+    <p style="font-family: var(--f-serif); color: var(--star-dim); line-height: 1.7; max-width: 50rem; margin-bottom: 1.5rem;">
+      Solar elongation is the angle between the Sun and a planet, as seen from Earth.
+    </p>
+    <ul style="font-family: var(--f-mono); font-size: 0.85rem; line-height: 2; list-style: none; max-width: 50rem;">
+      <li><span style="display: inline-block; width: 1.5rem; color: var(--star-faint);">∼0°</span> · planet is behind (superior) or in front of (inferior) the Sun — invisible in conjunction.</li>
+      <li><span style="display: inline-block; width: 1.5rem; color: var(--gold);">±45°</span> · for inner planets, this is greatest elongation — best evening or morning star.</li>
+      <li><span style="display: inline-block; width: 1.5rem; color: var(--jade);">90°</span> · quadrature: high in the sky around sunset (if east of Sun) or sunrise.</li>
+      <li><span style="display: inline-block; width: 1.5rem; color: var(--plasma);">180°</span> · opposition: planet rises as Sun sets, visible all night. Best time for outer planets.</li>
+    </ul>
+
+    <h3 style="font-family: var(--f-serif); font-size: 1.8rem; font-weight: 400; margin: 3rem 0 1rem;">How to <span style="font-style: italic; color: var(--gold);">read</span> the magnitude.</h3>
+    <p style="font-family: var(--f-serif); color: var(--star-dim); line-height: 1.7; max-width: 50rem; margin-bottom: 1rem;">
+      Apparent magnitude is a logarithmic measure of brightness. Lower numbers (and negative numbers) are brighter. Each step of 5 magnitudes is a factor of 100 in brightness. For reference:
+    </p>
+    <ul style="font-family: var(--f-mono); font-size: 0.85rem; line-height: 2; list-style: none; max-width: 50rem;">
+      <li><strong style="color: var(--gold);">−26.7</strong> · the Sun</li>
+      <li><strong style="color: var(--gold);">−12.7</strong> · full Moon</li>
+      <li><strong style="color: var(--gold);">−4.7</strong> · Venus at brightest</li>
+      <li><strong style="color: var(--gold);">−2.9</strong> · Mars at opposition · Jupiter</li>
+      <li><strong style="color: var(--gold);">+0.0</strong> · Vega · roughly the threshold for "first magnitude" stars</li>
+      <li><strong style="color: var(--gold);">+6.5</strong> · faintest visible to the unaided eye under a dark sky</li>
+      <li><strong style="color: var(--gold);">+14</strong> · Pluto, in a large amateur telescope</li>
+    </ul>
+  </section>
+
+  <section style="margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--hull);">
+    <h3 style="font-family: var(--f-serif); font-size: 1.8rem; font-weight: 400; margin-bottom: 1rem;">Upcoming <span style="font-style: italic; color: var(--gold);">events</span>.</h3>
+    <p style="font-family: var(--f-serif); color: var(--star-dim); line-height: 1.7; max-width: 50rem;">A small selection of astronomical events worth a look.</p>
+
+    <div class="mission-list" style="margin-top: 2rem;">
+      <div class="mission"><div class="mission-year">2026</div><div class="mission-name">BepiColombo · Mercury orbit insertion <span class="agency">ESA · JAXA</span></div><div class="mission-target">→ Nov 2026</div></div>
+      <div class="mission"><div class="mission-year">2027</div><div class="mission-name">Total solar eclipse · Egypt, Saudi Arabia <span class="agency">2 Aug 2027</span></div><div class="mission-target">→ Longest of 21st century · 6:23</div></div>
+      <div class="mission"><div class="mission-year">2027</div><div class="mission-name">Dragonfly launch · Titan <span class="agency">NASA</span></div><div class="mission-target">→ Jul 2028 launch</div></div>
+      <div class="mission"><div class="mission-year">2029</div><div class="mission-name">Asteroid Apophis · close Earth flyby <span class="agency">13 Apr 2029</span></div><div class="mission-target">→ 31,860 km · naked-eye visible</div></div>
+      <div class="mission"><div class="mission-year">2030</div><div class="mission-name">Europa Clipper arrival <span class="agency">NASA</span></div><div class="mission-target">→ April 2030 · Jupiter orbit insertion</div></div>
+      <div class="mission"><div class="mission-year">2031</div><div class="mission-name">JUICE arrival <span class="agency">ESA</span></div><div class="mission-target">→ July 2031 · Jupiter orbit insertion</div></div>
+      <div class="mission"><div class="mission-year">2034</div><div class="mission-name">Dragonfly arrival · Titan <span class="agency">NASA</span></div><div class="mission-target">→ first rotorcraft on another world</div></div>
+      <div class="mission"><div class="mission-year">2061</div><div class="mission-name">Halley's Comet · next perihelion <span class="agency">28 Jul 2061</span></div><div class="mission-target">→ first return since 1986</div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>O<span class="italic">rbita</span></h3><p>An interactive guide to the solar system.</p></div>
+    <div><h4>Planets</h4><ul><li><a href="mercury.html">Mercury</a></li><li><a href="venus.html">Venus</a></li><li><a href="earth.html">Earth</a></li><li><a href="mars.html">Mars</a></li><li><a href="jupiter.html">Jupiter</a></li><li><a href="saturn.html">Saturn</a></li><li><a href="uranus.html">Uranus</a></li><li><a href="neptune.html">Neptune</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="simulator.html">Simulator</a></li><li><a href="sky.html">Sky tonight</a></li><li><a href="compare.html">Compare</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+    <div><h4>Reference</h4><ul><li><a href="sun.html">Sun</a></li><li><a href="moons.html">Moons</a></li><li><a href="dwarfs.html">Dwarfs</a></li><li><a href="exoplanets.html">Exoplanets</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 ORBITA</div><div>Sky tonight · computed live</div></div>
+</footer>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+<script>
+/* ============================================================
+   Sky tonight — live computation
+   ============================================================ */
+(function () {
+  'use strict';
+  const data = window.ORBITA_DATA;
+  if (!data) return;
+
+  const J2000_MS = Date.UTC(2000, 0, 1, 12, 0, 0);
+  const now = Date.now();
+  const t = (now - J2000_MS) / 86400000;   // days since J2000
+
+  function deg2rad(d) { return d * Math.PI / 180; }
+
+  function solveKepler(M, e) {
+    let E = M;
+    for (let i = 0; i < 7; i++) E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    return E;
+  }
+
+  function position3D(o, t) {
+    const a = o.semiMajorAxis, e = o.eccentricity, P = o.period;
+    const Lnow = (o.meanLongJ2000 || 0) + (360 * t / P);
+    const Mdeg = ((Lnow - (o.perihelionLong || 0)) % 360 + 360) % 360;
+    const E = solveKepler(deg2rad(Mdeg), e);
+    const xP = a * (Math.cos(E) - e);
+    const yP = a * Math.sqrt(1 - e * e) * Math.sin(E);
+    const Om = deg2rad(o.ascendingNode || 0);
+    const om = deg2rad((o.perihelionLong || 0) - (o.ascendingNode || 0));
+    const inc = deg2rad(o.inclination || 0);
+    const xp1 = xP * Math.cos(om) - yP * Math.sin(om);
+    const yp1 = xP * Math.sin(om) + yP * Math.cos(om);
+    const yp2 = yp1 * Math.cos(inc);
+    const zp2 = yp1 * Math.sin(inc);
+    const x = xp1 * Math.cos(Om) - yp2 * Math.sin(Om);
+    const y = xp1 * Math.sin(Om) + yp2 * Math.cos(Om);
+    return { x, y, z: zp2 };
+  }
+
+  const earth = data.planets.find(p => p.id === 'earth');
+  const ep = position3D(earth.orbit, t);
+
+  /* Approximate apparent magnitudes at opposition / max brightness; per planet.
+     Real magnitude depends on phase angle, distance, and (Saturn) ring tilt.
+     We compute simple distance-corrected magnitudes. */
+  const baseMag = {
+    mercury: -0.4, venus: -4.0, mars: -2.0, jupiter: -2.5,
+    saturn: 0.5, uranus: 5.7, neptune: 7.8, earth: 0
+  };
+
+  function elongation(p, ep, pp) {
+    /* Earth-Sun-planet angle at Earth's vertex */
+    const sx = -ep.x, sy = -ep.y, sz = -ep.z;           /* from Earth to Sun */
+    const px = pp.x - ep.x, py = pp.y - ep.y, pz = pp.z - ep.z;  /* from Earth to planet */
+    const rs = Math.hypot(sx, sy, sz);
+    const rp = Math.hypot(px, py, pz);
+    const cos = (sx * px + sy * py + sz * pz) / (rs * rp);
+    return Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
+  }
+
+  function visibility(planet, elong, earthDist) {
+    /* qualitative: morning / evening / opposition / conjunction / all-night */
+    if (elong < 10) return { c: 'conjunction', t: 'Conjunction · not visible' };
+    if (elong > 170) return { c: 'opposition', t: 'Opposition · all night' };
+    /* For inner planets (Mercury, Venus, Mars when inferior) — check east/west of Sun */
+    /* Approximate by signed cross product z-component */
+    const earth = data.planets.find(p => p.id === 'earth');
+    const ep = position3D(earth.orbit, t);
+    const pp = position3D(planet.orbit, t);
+    const cross_z = (-ep.x) * (pp.y - ep.y) - (-ep.y) * (pp.x - ep.x);
+    const eastOfSun = cross_z > 0;
+    if (['mercury', 'venus'].includes(planet.id) || planet.orbit.semiMajorAxis < earth.orbit.semiMajorAxis) {
+      return eastOfSun
+        ? { c: 'evening', t: 'Evening star · just after sunset' }
+        : { c: 'morning', t: 'Morning star · just before sunrise' };
+    }
+    if (elong > 90 && elong < 170) return { c: 'allnight', t: 'Most of night' };
+    return eastOfSun
+      ? { c: 'evening', t: 'Evening · west sky after sunset' }
+      : { c: 'morning', t: 'Morning · east sky before sunrise' };
+  }
+
+  /* ============= Render the dial ============= */
+  const dial = document.getElementById('sky-dial');
+  const inner = data.planets.slice(0, 4);
+  const dialRMax = 290;
+  const dialPlanets = data.planets.filter(p => p.orbit.semiMajorAxis <= 5.5);
+  const maxA = Math.max(...dialPlanets.map(p => p.orbit.semiMajorAxis));
+
+  dialPlanets.forEach(p => {
+    const pp = position3D(p.orbit, t);
+    /* Earth-centred? No, we draw heliocentric top-down */
+    const rPx = (p.orbit.semiMajorAxis / maxA) * dialRMax;
+    /* orbit ring */
+    const ring = document.createElement('div');
+    ring.className = 'sky-orbit';
+    ring.style.width = (rPx * 2) + 'px';
+    ring.style.height = (rPx * 2) + 'px';
+    dial.appendChild(ring);
+    /* planet marker */
+    const m = document.createElement('div');
+    m.className = 'sky-marker';
+    const a = Math.atan2(pp.y, pp.x);
+    const distScale = Math.hypot(pp.x, pp.y) / p.orbit.semiMajorAxis;
+    const dx = Math.cos(a) * rPx * distScale;
+    const dy = Math.sin(a) * rPx * distScale;
+    m.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    m.style.background = p.color;
+    m.style.boxShadow = `0 0 8px ${p.color}`;
+    m.innerHTML = `<span class="sky-label">${p.name}</span>`;
+    if (p.id === 'earth') {
+      m.style.background = '#4a78c0';
+      m.style.boxShadow = '0 0 10px #4a78c0, 0 0 0 2px var(--void)';
+      m.style.width = '16px'; m.style.height = '16px';
+    }
+    dial.appendChild(m);
+  });
+
+  /* ============= Render table ============= */
+  const table = document.getElementById('sky-table');
+  let visibleCount = 0;
+  data.planets.filter(p => p.id !== 'earth').forEach(p => {
+    const pp = position3D(p.orbit, t);
+    const dEarth = Math.hypot(pp.x - ep.x, pp.y - ep.y, pp.z - ep.z);
+    const dSun = Math.hypot(pp.x, pp.y, pp.z);
+    const elong = elongation(p, ep, pp);
+    /* simple distance-based magnitude correction */
+    const baseAU = p.orbit.semiMajorAxis - 1;
+    const refDist = Math.abs(baseAU) || 1;
+    const mag = (baseMag[p.id] || 0) + 5 * Math.log10(Math.max(0.5, dEarth * dSun / refDist));
+    const vis = visibility(p, elong, dEarth);
+    if (vis.c !== 'conjunction') visibleCount++;
+
+    const row = document.createElement('div');
+    row.className = 'sky-row';
+    row.innerHTML = `
+      <div class="sky-cell"><a href="${p.id}.html" style="color: var(--gold); border-bottom: 1px solid rgba(240,193,74,0.4);">${p.name}</a></div>
+      <div class="sky-cell">${dEarth.toFixed(3)} AU</div>
+      <div class="sky-cell">${elong.toFixed(1)}°</div>
+      <div class="sky-cell">${mag >= 0 ? '+' : ''}${mag.toFixed(1)}</div>
+      <div class="sky-cell vis ${vis.c}">${vis.t}</div>
+    `;
+    table.appendChild(row);
+  });
+
+  /* ============= Render header info ============= */
+  const d = new Date(now);
+  document.getElementById('sky-date').textContent =
+    d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+  document.getElementById('sky-epoch').textContent = d.toISOString().slice(0, 10);
+  document.getElementById('sky-visible-count').textContent = `${visibleCount} of 7`;
+
+  /* Sun's apparent ecliptic longitude — opposite of Earth's heliocentric longitude */
+  const sunLong = (Math.atan2(-ep.y, -ep.x) * 180 / Math.PI + 360) % 360;
+  const zodiac = ['Pisces','Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricornus','Aquarius'];
+  const zIdx = Math.floor(sunLong / 30) % 12;
+  document.getElementById('sky-sun-loc').textContent = `${zodiac[zIdx]} · ${sunLong.toFixed(1)}°`;
+})();
+</script>
+</body>
+</html>

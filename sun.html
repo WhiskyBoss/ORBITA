@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sun — ORBITA</title>
+<meta name="description" content="The Sun: a G2V main-sequence star fusing hydrogen at 600 million tonnes per second. Layered cross-section, solar cycle, sunspots, future as a red giant.">
+<meta property="og:title" content="The Sun — ORBITA">
+<meta property="og:description" content="A G-type main-sequence star holding 99.86% of the Solar System's mass.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f0c14a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="sun.html" class="is-active">Sun</a></li>
+    <li><a href="moons.html">Moons</a></li>
+    <li><a href="missions.html">Missions</a></li>
+    <li><a href="sky.html">Sky tonight</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH" aria-label="Search">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<main class="sun-page" id="main">
+
+  <div class="section-head left" style="margin-bottom: 3rem;">
+    <div class="label">— Star · centre of mass · 99.86% of everything</div>
+    <h2>The <span class="italic">Sun</span>.<br>One star, doing<br>most of the work.</h2>
+    <p>A G2V main-sequence star, 4.6 billion years old, fusing hydrogen into helium at 600 million tonnes per second. Everything orbiting in this Solar System orbits this. Click a layer to highlight it on the diagram.</p>
+  </div>
+
+  <div class="sun-hero">
+
+    <div class="sun-stage">
+      <svg class="sun-corona-svg" viewBox="-100 -100 200 200">
+        <defs>
+          <radialGradient id="coronaGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="40%" stop-color="rgba(255,122,69,0)"/>
+            <stop offset="50%" stop-color="rgba(255,122,69,0.3)"/>
+            <stop offset="100%" stop-color="rgba(255,122,69,0)"/>
+          </radialGradient>
+        </defs>
+        <circle cx="0" cy="0" r="98" fill="url(#coronaGrad)"/>
+        <g stroke="rgba(255,194,120,0.4)" stroke-width="0.4" fill="none">
+          <path d="M 0 -50 Q 10 -70 8 -90"/>
+          <path d="M 35 -35 Q 50 -50 60 -65"/>
+          <path d="M 50 0 Q 70 5 90 -2"/>
+          <path d="M 35 35 Q 55 50 65 70"/>
+          <path d="M 0 50 Q -10 70 -5 90"/>
+          <path d="M -35 35 Q -55 50 -70 60"/>
+          <path d="M -50 0 Q -70 -5 -90 0"/>
+          <path d="M -35 -35 Q -55 -50 -65 -70"/>
+        </g>
+      </svg>
+      <div class="sun-cross-section" id="sun-cs">
+        <div class="layer-ring r25" data-layer="0"></div>
+        <div class="layer-ring r70" data-layer="1"></div>
+        <div class="layer-ring r100" data-layer="4"></div>
+        <div class="granules"></div>
+        <div class="sunspot"></div>
+        <div class="sunspot s2"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="data" style="grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-bottom: 2rem;">
+        <div class="data-cell"><div class="k">Spectral class</div><div class="v">G2V<span class="small">yellow main-sequence</span></div></div>
+        <div class="data-cell"><div class="k">Mass</div><div class="v">1.989 × 10³⁰ kg<span class="small">333,000 × Earth</span></div></div>
+        <div class="data-cell"><div class="k">Radius</div><div class="v">695,700 km<span class="small">109 × Earth</span></div></div>
+        <div class="data-cell"><div class="k">Surface temperature</div><div class="v">5,778 K<span class="small">photosphere</span></div></div>
+        <div class="data-cell"><div class="k">Core temperature</div><div class="v">15.7 million K<span class="small">where fusion happens</span></div></div>
+        <div class="data-cell"><div class="k">Luminosity</div><div class="v">3.83 × 10²⁶ W<span class="small">3.83 × 10²³ kW</span></div></div>
+        <div class="data-cell"><div class="k">Age</div><div class="v">4.603 Ga<span class="small">midpoint of main sequence</span></div></div>
+        <div class="data-cell"><div class="k">Rotation (equator)</div><div class="v">24.47 d<span class="small">poles: 38 d · differential</span></div></div>
+      </div>
+
+      <h3 style="font-family: var(--f-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 1rem; color: var(--gold); font-style: italic;">Layers · from core to corona</h3>
+
+      <ul class="sun-layers-list" id="sun-layers">
+        <li class="sun-layer" data-layer="0">
+          <div class="layer-r">0 → 0.25 R☉</div>
+          <div class="layer-name">Core</div>
+          <div class="layer-t">15.7 M K</div>
+          <div class="layer-desc">Where fusion happens. Density 150 g/cm³ — denser than gold. 99% of the Sun's energy is generated in just the inner 24% of its radius.</div>
+        </li>
+        <li class="sun-layer" data-layer="1">
+          <div class="layer-r">0.25 → 0.7 R☉</div>
+          <div class="layer-name">Radiative zone</div>
+          <div class="layer-t">7 → 2 M K</div>
+          <div class="layer-desc">Energy escapes by photon scattering. A photon takes ~170,000 years on average to traverse it. The plasma is too dense for convection.</div>
+        </li>
+        <li class="sun-layer" data-layer="2">
+          <div class="layer-r">~0.7 R☉</div>
+          <div class="layer-name">Tachocline</div>
+          <div class="layer-t">~2 M K</div>
+          <div class="layer-desc">A thin shear layer between the rigid radiative interior and the differentially rotating convective zone. The probable site of the solar dynamo.</div>
+        </li>
+        <li class="sun-layer" data-layer="3">
+          <div class="layer-r">0.7 → 1.0 R☉</div>
+          <div class="layer-name">Convective zone</div>
+          <div class="layer-t">2 M K → 5,778 K</div>
+          <div class="layer-desc">Convection cells like a pot of boiling soup. Each granule on the visible surface is the top of a convective cell ~1,500 km across.</div>
+        </li>
+        <li class="sun-layer" data-layer="4">
+          <div class="layer-r">~1.0 R☉</div>
+          <div class="layer-name">Photosphere</div>
+          <div class="layer-t">5,778 K</div>
+          <div class="layer-desc">The visible surface — actually a thin layer ~500 km thick where the plasma becomes transparent. Sunspots appear here as cooler regions (~3,800 K).</div>
+        </li>
+        <li class="sun-layer" data-layer="5">
+          <div class="layer-r">1.0 → 1.005 R☉</div>
+          <div class="layer-name">Chromosphere</div>
+          <div class="layer-t">6,000 → 20,000 K</div>
+          <div class="layer-desc">A reddish layer visible during total eclipses. Source of the Hα line in solar spectra. Hosts spicules — jets of plasma launching into the corona.</div>
+        </li>
+        <li class="sun-layer" data-layer="6">
+          <div class="layer-r">~1.005 R☉</div>
+          <div class="layer-name">Transition region</div>
+          <div class="layer-t">20,000 → 1 M K</div>
+          <div class="layer-desc">Temperature jumps four orders of magnitude in just 100 km. The "coronal heating problem" — we don't fully understand why the corona is hotter than the surface.</div>
+        </li>
+        <li class="sun-layer" data-layer="7">
+          <div class="layer-r">1.005 → ∞</div>
+          <div class="layer-name">Corona</div>
+          <div class="layer-t">1 – 3 M K</div>
+          <div class="layer-desc">The diffuse outer atmosphere, visible during total eclipses as the streaming halo. Extends into the solar wind — there is no clear outer boundary.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <section style="padding: 4rem 0; border-top: 1px solid var(--hull); margin-top: 3rem;">
+    <div class="section-head left">
+      <h2>The <span class="italic">11-year</span> cycle.</h2>
+      <p>Sunspot count, smoothed monthly. The cycle is driven by the twisting and reversing of the Sun's magnetic field as differential rotation winds it up over a decade.</p>
+    </div>
+
+    <svg class="solar-cycle-svg" viewBox="0 0 1200 220" preserveAspectRatio="none">
+      <!-- axes -->
+      <line class="axis" x1="40" y1="180" x2="1180" y2="180"/>
+      <line class="axis" x1="40" y1="20" x2="40" y2="180"/>
+      <!-- cycles 21-25 (approximate amplitudes) -->
+      <path class="curve" d="M 40 180 Q 90 60 140 180 Q 190 80 240 180 Q 290 100 340 180 Q 390 130 440 180 Q 490 80 540 180 Q 590 110 640 180 Q 690 140 740 180 Q 790 70 840 180 Q 890 100 940 180 Q 990 130 1040 180 Q 1090 90 1140 100 L 1140 180 Z" fill="rgba(240,193,74,0.15)"/>
+      <path class="curve" d="M 40 180 Q 90 60 140 180 Q 190 80 240 180 Q 290 100 340 180 Q 390 130 440 180 Q 490 80 540 180 Q 590 110 640 180 Q 690 140 740 180 Q 790 70 840 180 Q 890 100 940 180 Q 990 130 1040 180"/>
+      <!-- current cycle in plasma -->
+      <path class="curve-now" d="M 1040 180 Q 1090 90 1140 100"/>
+      <!-- year labels -->
+      <text x="40" y="200">1976</text>
+      <text x="240" y="200">1986</text>
+      <text x="440" y="200">1996</text>
+      <text x="640" y="200">2006</text>
+      <text x="840" y="200">2016</text>
+      <text x="1040" y="200">2026</text>
+      <text x="1100" y="200" class="label">now</text>
+      <text x="10" y="50">200</text>
+      <text x="10" y="100">150</text>
+      <text x="10" y="150">50</text>
+      <text x="10" y="190">0</text>
+      <text x="-20" y="30" class="label">Sunspots</text>
+    </svg>
+
+    <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); margin-top: 1rem; max-width: 50rem;">
+      Solar maximum was reached in 2024–25 — cycle 25 is now declining. Cycles vary in amplitude: cycle 24 was particularly weak; cycle 25 turned out stronger than predicted. Each cycle is also a magnetic reversal — the Sun's poles flip every 11 years (so the true cycle is 22 years).
+    </p>
+  </section>
+
+  <section style="padding: 4rem 0; border-top: 1px solid var(--hull);">
+    <div class="section-head left">
+      <h2>What <span class="italic">happens</span> next.</h2>
+      <p>The Sun's future, on the geological clock.</p>
+    </div>
+
+    <div class="timeline-track" style="margin: 2rem 0;">
+      <div class="timeline-event era-modern now">
+        <div class="when">Now</div>
+        <div class="body">
+          <div class="era-tag">PRESENT</div>
+          <h3>4.6 Ga · Main sequence midpoint</h3>
+          <p>The Sun is halfway through its hydrogen-burning life. It has brightened ~30% since formation and continues to brighten by ~1% every 100 million years.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event era-future">
+        <div class="when">+1.1 Ga</div>
+        <div class="body">
+          <div class="era-tag">FUTURE</div>
+          <h3>Earth becomes uninhabitable</h3>
+          <p>Solar luminosity rises ~10%. Oceans evaporate. Earth's surface conditions resemble modern Venus. Life on the surface, in any biosphere we'd recognise, ends.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event era-future">
+        <div class="when">+5 Ga</div>
+        <div class="body">
+          <div class="era-tag">FUTURE</div>
+          <h3>Subgiant phase begins</h3>
+          <p>Hydrogen exhausts in the core. The Sun begins to expand as hydrogen fusion moves to a shell around an inert helium core.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event era-future">
+        <div class="when">+5.4 Ga</div>
+        <div class="body">
+          <div class="era-tag">FUTURE</div>
+          <h3>Red giant</h3>
+          <p>The Sun swells to ~256× its current radius, engulfing Mercury, Venus, and possibly Earth (the survival of Earth is uncertain — depends on mass loss and tidal interaction). Surface temperature drops to ~2,500 K.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event era-future">
+        <div class="when">+5.8 Ga</div>
+        <div class="body">
+          <div class="era-tag">FUTURE</div>
+          <h3>Helium flash · horizontal branch</h3>
+          <p>Helium ignites explosively in the core. The Sun briefly produces energy 10¹¹× faster than today, but the energy is absorbed by the envelope. Outwardly, the Sun shrinks to ~10× its current radius.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event era-future">
+        <div class="when">+6 Ga</div>
+        <div class="body">
+          <div class="era-tag">FUTURE</div>
+          <h3>Planetary nebula</h3>
+          <p>Outer layers blown off into a planetary nebula — a shell of glowing gas. The Sun's nebula will last only ~10,000 years before dissipating into the interstellar medium.</p>
+        </div>
+      </div>
+
+      <div class="timeline-event era-future">
+        <div class="when">+6 Ga +</div>
+        <div class="body">
+          <div class="era-tag">FUTURE</div>
+          <h3>White dwarf</h3>
+          <p>The core remains: an Earth-sized ball of carbon and oxygen, supported by electron degeneracy pressure, slowly cooling. After ~10¹³ years it becomes a black dwarf. No black dwarfs exist yet — the universe is too young.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 4rem 0; border-top: 1px solid var(--hull);">
+    <div class="section-head left">
+      <h2>The <span class="italic">elements</span>.</h2>
+      <p>Composition by mass, photospheric values. Hydrogen and helium account for 98.3% — everything else, including all the elements we and our planets are made from, fits in the remaining 1.7%.</p>
+    </div>
+
+    <div class="bars" style="margin: 2rem 0;">
+      <div class="bar-row"><span class="label">Hydrogen</span><span class="track"><span class="fill" style="width: 73.5%;"></span></span><span class="v">73.5%</span></div>
+      <div class="bar-row"><span class="label">Helium</span><span class="track"><span class="fill" style="width: 24.85%;"></span></span><span class="v">24.85%</span></div>
+      <div class="bar-row"><span class="label">Oxygen</span><span class="track"><span class="fill" style="width: 7.7%;"></span></span><span class="v">0.77%</span></div>
+      <div class="bar-row"><span class="label">Carbon</span><span class="track"><span class="fill" style="width: 2.9%;"></span></span><span class="v">0.29%</span></div>
+      <div class="bar-row"><span class="label">Iron</span><span class="track"><span class="fill" style="width: 1.2%;"></span></span><span class="v">0.12%</span></div>
+      <div class="bar-row"><span class="label">Neon</span><span class="track"><span class="fill" style="width: 0.9%;"></span></span><span class="v">0.09%</span></div>
+      <div class="bar-row"><span class="label">Nitrogen</span><span class="track"><span class="fill" style="width: 0.7%;"></span></span><span class="v">0.07%</span></div>
+      <div class="bar-row"><span class="label">Silicon</span><span class="track"><span class="fill" style="width: 0.5%;"></span></span><span class="v">0.05%</span></div>
+      <div class="bar-row"><span class="label">Magnesium</span><span class="track"><span class="fill" style="width: 0.4%;"></span></span><span class="v">0.04%</span></div>
+      <div class="bar-row"><span class="label">Sulphur</span><span class="track"><span class="fill" style="width: 0.4%;"></span></span><span class="v">0.04%</span></div>
+    </div>
+    <p style="font-family: var(--f-mono); font-size: 0.72rem; color: var(--star-faint); letter-spacing: 0.15em; text-transform: uppercase;">Note: percentages for the trace elements use a different scale (× 10) to make them visible.</p>
+  </section>
+
+  <section style="padding: 4rem 0; border-top: 1px solid var(--hull);">
+    <div class="section-head left">
+      <h2>Things sent <span class="italic">towards</span> it.</h2>
+      <p>Solar-physics missions, past and active.</p>
+    </div>
+
+    <div class="mission-list" style="margin-top: 2rem;">
+      <div class="mission"><div class="mission-year">1995</div><div class="mission-name">SOHO <span class="agency">NASA · ESA</span></div><div class="mission-target">→ L1 · still operating</div></div>
+      <div class="mission"><div class="mission-year">2006</div><div class="mission-name">STEREO-A & B <span class="agency">NASA</span></div><div class="mission-target">→ Solar orbit · stereoscopic</div></div>
+      <div class="mission"><div class="mission-year">2010</div><div class="mission-name">SDO <span class="agency">NASA</span></div><div class="mission-target">→ Geosynchronous · solar imager</div></div>
+      <div class="mission"><div class="mission-year">2018</div><div class="mission-name">Parker Solar Probe <span class="agency">NASA</span></div><div class="mission-target">→ Corona · 6.9M km closest</div></div>
+      <div class="mission"><div class="mission-year">2020</div><div class="mission-name">Solar Orbiter <span class="agency">ESA · NASA</span></div><div class="mission-target">→ Solar poles · 0.28 AU perihelion</div></div>
+      <div class="mission"><div class="mission-year">2023</div><div class="mission-name">Aditya-L1 <span class="agency">ISRO</span></div><div class="mission-target">→ L1 · India's first solar observatory</div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>O<span class="italic">rbita</span></h3><p>An interactive guide to the solar system.</p></div>
+    <div><h4>Planets</h4><ul><li><a href="mercury.html">Mercury</a></li><li><a href="venus.html">Venus</a></li><li><a href="earth.html">Earth</a></li><li><a href="mars.html">Mars</a></li><li><a href="jupiter.html">Jupiter</a></li><li><a href="saturn.html">Saturn</a></li><li><a href="uranus.html">Uranus</a></li><li><a href="neptune.html">Neptune</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="simulator.html">Simulator</a></li><li><a href="sky.html">Sky tonight</a></li><li><a href="compare.html">Compare</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+    <div><h4>Reference</h4><ul><li><a href="moons.html">Moons</a></li><li><a href="dwarfs.html">Dwarfs</a></li><li><a href="exoplanets.html">Exoplanets</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 ORBITA</div><div>Sun · G2V · 1 AU away</div></div>
+</footer>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+<script>
+  /* Sun layer hover/click syncs the cross-section rings */
+  (function () {
+    const layers = document.querySelectorAll('.sun-layer');
+    const ringMap = { 0: '.r25', 1: '.r70', 4: '.r100' };
+    layers.forEach(li => {
+      li.addEventListener('mouseenter', () => highlight(li.dataset.layer));
+      li.addEventListener('click', () => highlight(li.dataset.layer, true));
+    });
+    function highlight(idx, persist) {
+      layers.forEach(x => x.classList.remove('is-active'));
+      document.querySelectorAll('.layer-ring').forEach(r => r.classList.remove('is-active'));
+      const li = document.querySelector(`.sun-layer[data-layer="${idx}"]`);
+      if (li) li.classList.add('is-active');
+      const sel = ringMap[idx];
+      if (sel) document.querySelector(sel)?.classList.add('is-active');
+    }
+  })();
+</script>
+</body>
+</html>

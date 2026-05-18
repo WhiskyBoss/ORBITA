@@ -2,57 +2,89 @@
 
 An interactive guide to the solar system. Calmly nerdy, scientifically grounded, visually distinctive. Static HTML / CSS / vanilla JS — no frameworks, no build step, no trackers.
 
-Live demo (when published): `https://<your-user>.github.io/orbita/`
-
 ## What's in here
 
-**Pages (14)**
+### Pages (19)
 
-- `index.html` — Landing: animated CSS solar system, mission control bar, planet grid, scale visualisation, mission log, simulator teaser
-- `mercury.html` · `venus.html` · `earth.html` · `mars.html` · `jupiter.html` · `saturn.html` · `uranus.html` · `neptune.html` — Long-form profile for each planet (lede, data grid, atmospheric ladders, callouts, prev/next nav)
-- `simulator.html` — Interactive Kepler-accurate heliocentric simulator: time-warp, zoom, orbits, trails, asteroid + Kuiper belts, hover tooltips, click-to-focus
-- `compare.html` — Side-by-side planet comparison tool with relative deltas
-- `moons.html` — Notable moons catalogue, filterable by parent planet, with size bar chart
-- `missions.html` — 38-entry mission archive, filterable by destination
-- `dwarfs.html` — Dwarf planets, asteroid belt, Kuiper Belt, Oort Cloud, comets
-- `glossary.html` — 65-term planetary science glossary with live filter
-- `about.html` — Colophon, sources, credits
-- `planet.html` — Legacy redirect to `jupiter.html`
+| Page | What |
+|------|------|
+| `index.html` | Landing: animated CSS orrery, mission control bar, planet grid, Sun teaser, simulator teaser, scale, missions, footer |
+| `simulator.html` | Live 3D-tilted heliocentric simulator |
+| `sun.html` | The Sun — layered cross-section, 11-year cycle, future evolution |
+| `mercury.html` ... `neptune.html` | Long-form pages for each of the 8 planets (lede, data, atmospheric ladder, SVG diagrams on Mercury / Saturn / Uranus) |
+| `sky.html` | What's visible tonight, computed live from Kepler elements |
+| `moons.html` | 17 notable moons, filterable by parent, size bar chart |
+| `missions.html` | 38-entry mission archive, filterable by destination |
+| `compare.html` | Side-by-side planet comparison with relative deltas |
+| `dwarfs.html` | Dwarf planets, asteroid belt, Kuiper Belt, Oort Cloud, comets |
+| `timeline.html` | Solar System timeline · 31 events · formation → far future |
+| `exoplanets.html` | 12 notable exoplanets + detection methods |
+| `glossary.html` | 65-term planetary science dictionary with live filter |
+| `about.html` | Colophon, sources, credits |
+| `404.html` | Themed "lost in space" |
+| `planet.html` | Legacy redirect → `jupiter.html` |
 
-**JavaScript**
+### Interactive simulator
 
-- `planet-data.js` — Shared data module: 8 planets, 8 dwarfs, 17 notable moons, 38 missions. All cross-checked against NASA / IAU / JPL primary sources.
-- `main.js` — Shared interactions: search across all bodies and missions, glossary filter, moons/missions filters, hover-glow planet cards, scroll-hiding nav, live UTC clock, canvas starfield with occasional shooting stars
-- `simulator.js` — Kepler-equation solver (Newton iteration to 7 steps), heliocentric projection, asteroid + Kuiper belt simulation, time-warp & zoom, label rendering
-- `compare.js` — Side-by-side comparison: dynamic stat ratios, log-scale body rendering
+- Kepler's equation solved iteratively (Newton-Raphson, 7 iterations) **on every frame, in your browser**
+- Full 3D orbital elements: a, e, i, Ω, ϖ, L₀ — not just 2D
+- Adjustable viewing tilt (top-down ↔ edge-on)
+- **Drag to pan**, **scroll wheel to zoom**, click a planet to focus
+- Log-scale (fits all 8 orbits) ↔ linear-scale toggle
+- Time-warp from hours/second to centuries/second; reversible
+- Date picker — jump to any past or future epoch
+- Optional rendering: orbits, labels, trails, asteroid belt, Kuiper Belt, focused planet moons, spacecraft, Lagrange points (L1 – L5)
+- Live HUD: Earth distance · light-time · RA/Dec for focused planet
+- Cinema mode — hides side panel
+- Tracks 10 real spacecraft: Voyager 1/2, Pioneer 10/11, New Horizons, JWST, Parker Solar Probe, JUICE, Europa Clipper, BepiColombo
 
-**Styles**
+### Sky tonight (computed in the browser)
 
-- `styles.css` — Single ~2,000-line design system with star-field background, nebula gradients, per-planet body gradients (all 8 + dwarfs + 16 moons rendered procedurally), responsive grid, prefers-reduced-motion, dark theme
+- Heliocentric positions propagated from J2000 mean elements to right now
+- Solar elongation, apparent magnitude, evening/morning/opposition classification
+- Top-down dial of inner Solar System with Earth and planet markers at their actual current positions
+- Sun's apparent zodiacal position
 
-## Design
+### Shared
 
-- Deep space void + starlight + per-planet accent colours (gold sun, ice cyan, plasma orange)
+- `planet-data.js` — 8 planets · 8 dwarfs · 17 moons · 6 moon systems · 38 missions · 12 exoplanets · 31 timeline events · 10 spacecraft · 8-layer Sun model
+- `main.js` — global search across **everything**, glossary filter, moons/missions filters, planet-card glow, scroll-hiding nav, live UTC clock, live ephemeris bar, canvas starfield with shooting stars, keyboard shortcuts, help overlay, toast notifications
+- `simulator.js` — the Kepler 3D simulator
+- `compare.js` — comparison tool (deltas, log-scale body rendering)
+- `styles.css` — ~2,500-line design system, dark theme, prefers-reduced-motion, fully responsive
+
+### Keyboard shortcuts (press `?` for the full overlay)
+
+- `/` focus search · `Esc` close
+- `1`–`8` jump to a planet · `9` Sun · `h` home · `o` simulator · `y` sky tonight
+- In simulator: `space` pause · `r` reset · `c` cinema · `l` log/linear · `t` trails · `m` moons · `s` spacecraft · `↑↓` speed · `←→` direction
+
+### Design
+
+- Deep space void + per-planet accent colours (gold sun, ice cyan, plasma orange, jade L-point)
 - Fraunces (variable serif) + Space Grotesk (sans) + JetBrains Mono
-- Animated orbits at scientifically-suggestive periods (faster for inner planets)
-- All planets, moons, and dwarfs are pure CSS — radial gradients, repeating linears, layered pseudo-elements
-- Procedural double-layer starfield with nebula gradient overlays
-- Canvas-based shooting-star background on some pages
+- Every planet, moon, dwarf, Sun and exoplanet star rendered procedurally in CSS — radial gradients, repeating linears, layered pseudo-elements
+- Procedural double-layer star field with nebula gradient overlays
+- Canvas-based shooting-star animation on background-canvas pages
+- SVG diagrams on Mercury (internal structure), Saturn (rings), Uranus (axial tilt comparison)
+
+### SEO / PWA
+
+- Open Graph & Twitter card meta + dedicated `og-image.svg`
+- `sitemap.xml` and `robots.txt`
+- `manifest.webmanifest` — installable as a PWA
+- Skip-to-content links
 
 ## Tech
 
-- Static HTML, vanilla JS (no React/Vue/build tooling)
+- Static HTML, vanilla JS — no React/Vue/build tooling
 - No external requests beyond Google Fonts
-- Loads in under a second on slow connections; total payload ≈ 150 KB
-- Accessible: semantic HTML, prefers-reduced-motion respected, keyboard search
+- Loads in under a second on slow connections; full payload ≈ 220 KB across 19 pages
+- Accessible: semantic HTML, ARIA labels, skip-links, prefers-reduced-motion respected, keyboard navigable
 
 ## Deploy
 
-GitHub Pages from `main` branch root. The `.github/workflows/jekyll-gh-pages.yml` workflow already handles deployment.
-
-```bash
-git push origin main
-```
+GitHub Pages from `main` branch root. The `.github/workflows/jekyll-gh-pages.yml` workflow handles deployment.
 
 ## Local development
 
@@ -70,8 +102,7 @@ Cross-checked against:
 - JPL Small-Body Database
 - IAU Working Group on Cartographic Coordinates and Rotational Elements
 - ESA Planetary Science Archive
-
-Discoveries and mission details cross-referenced with original announcement papers where possible.
+- NASA Exoplanet Archive
 
 ## License
 

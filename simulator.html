@@ -4,25 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Simulator — ORBITA</title>
-<meta name="description" content="Live heliocentric simulator with Kepler's equations solved in your browser. Time-warp from days per second to years.">
+<meta name="description" content="A live heliocentric simulator with full 3D orbital mechanics: time-warp, drag-to-pan, scroll-to-zoom, planet moons, spacecraft tracking, and Lagrange points. All Kepler-solved in your browser.">
 <meta name="theme-color" content="#050714">
+<meta property="og:title" content="ORBITA Simulator">
+<meta property="og:description" content="Heliocentric simulator with full 3D orbital mechanics, spacecraft tracking, and Lagrange points.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0c14a'/%3E%3C/svg%3E">
 </head>
 <body>
 
+<a href="#sim-canvas-anchor" class="skip-link">Skip to simulator</a>
+
 <nav class="nav">
   <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
     <li><a href="simulator.html" class="is-active">Simulator</a></li>
+    <li><a href="sun.html">Sun</a></li>
     <li><a href="moons.html">Moons</a></li>
     <li><a href="missions.html">Missions</a></li>
-    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="sky.html">Sky tonight</a></li>
     <li><a href="compare.html">Compare</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
     <li><a href="glossary.html">Glossary</a></li>
     <li style="position: relative;">
-      <input type="text" class="nav-search" placeholder="⌕ SEARCH">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH" aria-label="Search">
       <div class="search-results" role="listbox"></div>
     </li>
   </ul>
@@ -31,39 +36,49 @@
 <div class="sim-wrap">
 
   <aside class="sim-side">
-    <div class="eyebrow">— Tool · live</div>
+    <div class="eyebrow">— Tool · live · Kepler-accurate</div>
     <h2>Orbital simulator</h2>
-    <p class="lede">Kepler-accurate. The renderer solves the eccentric anomaly to seven Newton iterations, then projects onto the ecliptic.</p>
+    <p class="lede">Solves Kepler's equation to seven Newton iterations. Drag to pan, scroll to zoom. Press ? for keyboard shortcuts.</p>
 
     <div class="sim-control">
-      <label>Time warp <span class="v" id="sim-speed-v">1.0 d/s</span></label>
-      <input id="sim-speed" type="range" min="-50" max="50" value="10" step="1">
+      <label>Time warp <span class="v" id="sim-speed-v">10.0 d/s</span></label>
+      <input id="sim-speed" type="range" min="-50" max="50" value="10" step="1" aria-label="Simulation speed">
     </div>
 
     <div class="sim-control">
       <label>Zoom <span class="v" id="sim-zoom-v">60px/AU</span></label>
-      <input id="sim-zoom" type="range" min="15" max="160" value="60" step="1">
+      <input id="sim-zoom" type="range" min="15" max="250" value="60" step="1" aria-label="Zoom level">
     </div>
 
+    <div class="sim-control">
+      <label>Tilt <span class="v" id="sim-tilt-v">35°</span></label>
+      <input id="sim-tilt" type="range" min="0" max="80" value="35" step="1" aria-label="Viewing tilt">
+    </div>
+
+    <div class="sim-control">
+      <label>Jump to date</label>
+      <input id="sim-date-picker" type="date" class="sim-date-picker" aria-label="Set epoch date">
+    </div>
+
+    <div class="sim-toggles">
+      <button class="sim-toggle" id="sim-pause">⏸ Pause</button>
+      <button class="sim-toggle" id="sim-reset">↺ Reset</button>
+      <button class="sim-toggle" id="sim-scale">⊕ Log</button>
+      <button class="sim-toggle" id="sim-cinema">⊞ Cinema</button>
+    </div>
+
+    <div class="sim-section-title">— Display</div>
     <div class="sim-toggles">
       <button class="sim-toggle is-on" data-toggle="showOrbits">Orbits</button>
       <button class="sim-toggle is-on" data-toggle="showLabels">Labels</button>
       <button class="sim-toggle" data-toggle="showTrails">Trails</button>
       <button class="sim-toggle is-on" data-toggle="showAsteroids">Belts</button>
+      <button class="sim-toggle is-on" data-toggle="showSpacecraft">Spacecraft</button>
+      <button class="sim-toggle" data-toggle="showLagrange">Lagrange</button>
+      <button class="sim-toggle" data-toggle="showMoons">Focused moons</button>
     </div>
 
-    <div class="sim-toggles">
-      <button class="sim-toggle" id="sim-pause">⏸ Pause</button>
-      <button class="sim-toggle" id="sim-reset">↺ Reset to now</button>
-    </div>
-
-    <dl class="sim-readout">
-      <dt>Sim epoch</dt><dd id="sim-date">—</dd>
-      <dt>Focused</dt><dd id="sim-focus-name">NONE</dd>
-      <dt>Bodies</dt><dd>8 + ~640</dd>
-      <dt>Integrator</dt><dd>Newton/7</dd>
-    </dl>
-
+    <div class="sim-section-title">— Planets · click to focus</div>
     <ul class="sim-planet-list">
       <li data-id="mercury"><span><span class="swatch" style="background:#b8a98e;"></span>Mercury</span> <span class="au">0.39 AU</span></li>
       <li data-id="venus"><span><span class="swatch" style="background:#e8b15e;"></span>Venus</span> <span class="au">0.72</span></li>
@@ -75,15 +90,37 @@
       <li data-id="neptune"><span><span class="swatch" style="background:#3858b5;"></span>Neptune</span> <span class="au">30.05</span></li>
     </ul>
 
-    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--hull); font-family: var(--f-mono); font-size: 0.72rem; color: var(--star-faint); line-height: 1.7;">
-      Click a planet to jump to its page. Hover for orbital parameters. Time can be reversed. Distances use a logarithmic compression so all eight fit.
+    <div class="sim-section-title">— Spacecraft tracked</div>
+    <ul class="sim-spacecraft-list">
+      <li><span><span class="sc-glyph"></span>Voyager 1</span><span class="sc-status">interstellar</span></li>
+      <li><span><span class="sc-glyph"></span>Voyager 2</span><span class="sc-status">interstellar</span></li>
+      <li><span><span class="sc-glyph"></span>Pioneer 10</span><span class="sc-status">silent</span></li>
+      <li><span><span class="sc-glyph"></span>Pioneer 11</span><span class="sc-status">silent</span></li>
+      <li><span><span class="sc-glyph"></span>New Horizons</span><span class="sc-status">operating</span></li>
+      <li><span><span class="sc-glyph"></span>JWST</span><span class="sc-status">L2</span></li>
+      <li><span><span class="sc-glyph"></span>Parker Solar Probe</span><span class="sc-status">solar</span></li>
+      <li><span><span class="sc-glyph"></span>JUICE</span><span class="sc-status">en route</span></li>
+      <li><span><span class="sc-glyph"></span>Europa Clipper</span><span class="sc-status">en route</span></li>
+      <li><span><span class="sc-glyph"></span>BepiColombo</span><span class="sc-status">en route</span></li>
+    </ul>
+
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--hull); font-family: var(--f-mono); font-size: 0.7rem; color: var(--star-faint); line-height: 1.7;">
+      Tip: shift-click a planet to open its page. <span class="kbd" style="border:1px solid var(--hull-2); padding:0 0.3rem;">?</span> for shortcuts. The simulator uses log-compressed distance so all eight orbits fit; toggle <strong style="color: var(--gold);">⊕ Log → ⊝ Linear</strong> for true scale.
     </div>
   </aside>
 
-  <div class="sim-stage">
+  <div class="sim-stage" id="sim-canvas-anchor">
     <canvas class="sim-canvas"></canvas>
     <div class="sim-overlay">Kepler · Heliocentric · J2000</div>
     <div class="sim-tooltip"></div>
+
+    <div class="sim-hud">
+      <div class="row"><span class="k">Epoch</span><span class="v" id="sim-date">—</span></div>
+      <div class="row focus"><span class="k">Focus</span><span class="v" id="sim-focus-name">—</span></div>
+      <div class="row"><span class="k">Earth dist.</span><span class="v" id="sim-focus-distance">—</span></div>
+      <div class="row"><span class="k">Light time</span><span class="v" id="sim-focus-light">—</span></div>
+      <div class="row"><span class="k">RA / Dec</span><span class="v" id="sim-focus-radec">—</span></div>
+    </div>
   </div>
 
 </div>

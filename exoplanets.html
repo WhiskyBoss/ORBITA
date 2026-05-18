@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exoplanets — ORBITA</title>
+<meta name="description" content="A small selection of notable exoplanets: the first, the strange, the potentially habitable. 5,500+ confirmed and counting.">
+<meta property="og:title" content="Exoplanets — ORBITA">
+<meta property="og:description" content="The Solar System is one of millions. Here are some others we know about.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ccircle cx='10' cy='16' r='5' fill='%23f0c14a'/%3E%3Ccircle cx='24' cy='16' r='2' fill='%234fb8d8'/%3E%3Cline x1='10' y1='16' x2='24' y2='16' stroke='%231f2748' stroke-width='0.5'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<canvas class="bg-canvas"></canvas>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="sun.html">Sun</a></li>
+    <li><a href="moons.html">Moons</a></li>
+    <li><a href="missions.html">Missions</a></li>
+    <li><a href="sky.html">Sky tonight</a></li>
+    <li><a href="exoplanets.html" class="is-active">Exoplanets</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH" aria-label="Search">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<main class="dwarfs-page" id="main">
+
+  <div class="section-head left">
+    <div class="label">— 5,500+ confirmed · this is a tiny sample</div>
+    <h2>Other suns. <span class="italic">Other</span> systems.</h2>
+    <p>Until 1992, we had no confirmed planets outside our Solar System. As of 2025, we know of more than 5,500. Most are weird — hot Jupiters orbiting their stars in days, super-Earths in the habitable zone of red dwarfs, water-worlds, lava-worlds, even planets orbiting pulsars. These are some of the ones that mattered.</p>
+  </div>
+
+  <div class="control-grid" style="margin: 4rem 0; grid-template-columns: repeat(4, 1fr);">
+    <div class="control-cell">
+      <div class="label">— Confirmed</div>
+      <div class="value"><span class="accent">5,500+</span></div>
+      <div class="delta">NASA Exoplanet Archive</div>
+    </div>
+    <div class="control-cell">
+      <div class="label">— First detected (Sun-like star)</div>
+      <div class="value"><span class="accent">1995</span></div>
+      <div class="delta">51 Pegasi b · Mayor & Queloz</div>
+    </div>
+    <div class="control-cell">
+      <div class="label">— Closest known</div>
+      <div class="value"><span class="accent">4.24 ly</span></div>
+      <div class="delta">Proxima Centauri b</div>
+    </div>
+    <div class="control-cell">
+      <div class="label">— Habitable-zone Earth-size</div>
+      <div class="value"><span class="accent">~60</span></div>
+      <div class="delta">depending on criteria</div>
+    </div>
+  </div>
+
+  <h2 style="font-family: var(--f-serif); font-size: 2.2rem; font-weight: 400; margin: 3rem 0 1.5rem;">A short <span style="font-style: italic; color: var(--gold);">tour</span>.</h2>
+
+  <div class="exoplanet-grid" id="exo-grid">
+    <!-- cards injected -->
+  </div>
+
+  <section style="margin-top: 5rem; padding: 4rem 0; border-top: 1px solid var(--hull);">
+    <h3 style="font-family: var(--f-serif); font-size: 1.8rem; font-weight: 400;">How we <span style="font-style: italic; color: var(--gold);">find</span> them.</h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--hull); border: 1px solid var(--hull); margin-top: 2rem;">
+
+      <div style="background: var(--space); padding: 2rem;">
+        <div style="font-family: var(--f-mono); font-size: 0.72rem; color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.6rem;">— 75% of detections</div>
+        <h4 style="font-family: var(--f-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.6rem;">Transit photometry</h4>
+        <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); font-size: 0.95rem; line-height: 1.6;">
+          Watch a star for years. When a planet passes in front of it, the star dims by a fraction of a percent for a few hours. Repeat. Used by Kepler (2009–18) and TESS (2018–).
+        </p>
+      </div>
+
+      <div style="background: var(--space); padding: 2rem;">
+        <div style="font-family: var(--f-mono); font-size: 0.72rem; color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.6rem;">— 19% of detections</div>
+        <h4 style="font-family: var(--f-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.6rem;">Radial velocity</h4>
+        <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); font-size: 0.95rem; line-height: 1.6;">
+          A star and its planet both orbit their common centre of mass. The star wobbles slightly. The wobble Doppler-shifts the star's spectrum, periodically. Measure the wobble; get the planet's mass and period.
+        </p>
+      </div>
+
+      <div style="background: var(--space); padding: 2rem;">
+        <div style="font-family: var(--f-mono); font-size: 0.72rem; color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.6rem;">— 4% of detections</div>
+        <h4 style="font-family: var(--f-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.6rem;">Microlensing</h4>
+        <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); font-size: 0.95rem; line-height: 1.6;">
+          A star (with planet) passes in front of a more distant star. The foreground star's gravity acts as a lens, briefly brightening the background star. A planet adds a sharp spike to the brightening curve.
+        </p>
+      </div>
+
+      <div style="background: var(--space); padding: 2rem;">
+        <div style="font-family: var(--f-mono); font-size: 0.72rem; color: var(--gold); letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 0.6rem;">— 2% of detections</div>
+        <h4 style="font-family: var(--f-serif); font-size: 1.4rem; font-weight: 400; margin-bottom: 0.6rem;">Direct imaging</h4>
+        <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); font-size: 0.95rem; line-height: 1.6;">
+          Block the starlight with a coronagraph and image the planet directly. Only works for young, hot, large planets far from their stars. The technically hardest method but the most informative.
+        </p>
+      </div>
+
+    </div>
+
+    <h3 style="font-family: var(--f-serif); font-size: 1.8rem; font-weight: 400; margin: 4rem 0 1.5rem;">What we <span style="font-style: italic; color: var(--gold);">still</span> need.</h3>
+
+    <p style="font-family: var(--f-serif); color: var(--star-dim); line-height: 1.8; max-width: 50rem;">
+      We have found over 5,500 exoplanets, and characterised the atmospheres of dozens with JWST. We have not yet found another Earth — a small rocky planet, in the habitable zone, around a Sun-like star, that we can confirm has liquid water and biosignatures.
+    </p>
+    <p style="font-family: var(--f-serif); color: var(--star-dim); line-height: 1.8; max-width: 50rem; margin-top: 1.5rem;">
+      This is the goal of the upcoming Habitable Worlds Observatory (NASA, launching ~2040), and the Extremely Large Telescope (ESO, first light planned for 2028). The first hard evidence of life beyond Earth, if it comes in this century, will almost certainly come from one of these instruments.
+    </p>
+  </section>
+
+  <section style="margin-top: 5rem; padding-top: 4rem; border-top: 1px solid var(--hull);">
+    <h3 style="font-family: var(--f-serif); font-size: 1.8rem; font-weight: 400;">A note on <span style="font-style: italic; color: var(--gold);">distances</span>.</h3>
+    <p style="font-family: var(--f-serif); color: var(--star-dim); line-height: 1.8; max-width: 50rem; margin-top: 1rem;">
+      Proxima Centauri b, the closest known exoplanet, is 4.24 light-years away. At Voyager 1's speed (17 km/s) it would take about 74,000 years to reach. Even a future probe travelling at 10% the speed of light — vastly beyond current capability — would take 42 years one way. Most of the exoplanets on this page are hundreds or thousands of light-years away. We will not be visiting any of them this millennium.
+    </p>
+    <p style="font-family: var(--f-serif); color: var(--star-dim); line-height: 1.8; max-width: 50rem; margin-top: 1rem;">
+      That said, we can still <em>look</em>. Light from any of them, having travelled for centuries to get here, is still data when it arrives.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>O<span class="italic">rbita</span></h3><p>An interactive guide to the solar system.</p></div>
+    <div><h4>Planets</h4><ul><li><a href="mercury.html">Mercury</a></li><li><a href="venus.html">Venus</a></li><li><a href="earth.html">Earth</a></li><li><a href="mars.html">Mars</a></li><li><a href="jupiter.html">Jupiter</a></li><li><a href="saturn.html">Saturn</a></li><li><a href="uranus.html">Uranus</a></li><li><a href="neptune.html">Neptune</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="simulator.html">Simulator</a></li><li><a href="sky.html">Sky tonight</a></li><li><a href="compare.html">Compare</a></li><li><a href="timeline.html">Timeline</a></li></ul></div>
+    <div><h4>Reference</h4><ul><li><a href="sun.html">Sun</a></li><li><a href="moons.html">Moons</a></li><li><a href="dwarfs.html">Dwarfs</a></li><li><a href="exoplanets.html">Exoplanets</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 ORBITA</div><div>Exoplanets · 5,500+ known</div></div>
+</footer>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+<script>
+(function () {
+  const data = window.ORBITA_DATA;
+  if (!data || !data.exoplanets) return;
+  const grid = document.getElementById('exo-grid');
+
+  const typeColor = {
+    'Hot Jupiter': '#e8b15e',
+    'Super-Earth': '#5ec494',
+    'Earth-size':  '#4a78c0',
+    'Terrestrial': '#c54a2c',
+    'Mini-Neptune':'#68b0c8',
+    'Pulsar planet':'#4fb8d8'
+  };
+
+  function starClass(starName) {
+    if (/proxima|trappist|gj /i.test(starName)) return 'red-dwarf';
+    if (/PSR/i.test(starName)) return 'pulsar';
+    return '';
+  }
+
+  data.exoplanets.forEach(p => {
+    const c = document.createElement('div');
+    c.className = 'exo-card';
+    const planetColor = typeColor[p.type] || '#888';
+    const orbitW = Math.min(150, Math.max(40, Math.log(p.distance + 1) * 18));
+    c.innerHTML = `
+      <div class="system-art">
+        <div class="star ${starClass(p.star)}"></div>
+        <div class="exo-orbit" style="width: ${orbitW}px;"></div>
+        <div class="exo-planet" style="left: ${26 + orbitW}px; width: 10px; height: 10px; background: ${planetColor}; box-shadow: 0 0 8px ${planetColor};"></div>
+      </div>
+      <div class="type-tag">${p.type}</div>
+      <h3>${p.name}</h3>
+      <div class="meta">★ ${p.star} · <span class="ly">${p.distance} ly</span> · ${p.discovered}</div>
+      <p>${p.note}</p>
+    `;
+    grid.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>
