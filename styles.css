@@ -913,6 +913,47 @@ footer a:hover { color: var(--star); }
   color: var(--star-faint);
 }
 
+.footer-license {
+  max-width: 1300px;
+  margin: 1.2rem auto 0;
+  padding-top: 1rem;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--star-faint);
+  text-align: center;
+  line-height: 2;
+}
+
+.footer-license .cc-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  margin-right: 0.4rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  letter-spacing: 0.25em;
+}
+
+.footer-license .cc-badge:hover {
+  background: rgba(240, 193, 74, 0.08);
+  color: var(--star);
+}
+
+.footer-license .zh {
+  color: var(--star-dim);
+  letter-spacing: 0.3em;
+}
+
+.footer-license .en {
+  color: var(--star-faint);
+}
+
+@media (max-width: 640px) {
+  .footer-license { font-size: 0.65rem; letter-spacing: 0.15em; }
+  .footer-license .cc-badge { display: block; margin: 0 auto 0.6rem; max-width: 12rem; }
+}
+
 /* =========================================================
    Planet page (planet.html / mercury.html / etc.)
    ========================================================= */

@@ -106,4 +106,16 @@ Cross-checked against:
 
 ## License
 
-Content and code are free to fork, copy, mirror, and remix.
+[![CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-f0c14a.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+
+Content and code are released under the **Creative Commons Attribution-NonCommercial 4.0 International** license. See [`LICENSE`](./LICENSE) for the full text.
+
+- ✓ Share — copy and redistribute in any medium or format
+- ✓ Adapt — remix, transform, and build upon the material
+- ✗ **No commercial use** — 網站僅供教學使用 · 禁止作為營利用途
+- ✓ Attribution required — credit ORBITA and link back to this repository
+
+Non-commercial use includes personal study, academic teaching, public-library
+displays, and similar educational settings. For any commercial use (textbooks,
+paid courses, advertising-supported sites, branded merchandise, etc.) please
+open an issue to discuss licensing.
