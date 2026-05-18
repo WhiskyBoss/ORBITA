@@ -20,7 +20,8 @@
   const canvas = document.querySelector('.sim-canvas');
   if (!canvas) return;
 
-  const ctx = canvas.getContext('2d');
+  const ctx = typeof canvas.getContext === 'function' ? canvas.getContext('2d') : null;
+  if (!ctx) return;          // no 2D support — bail out cleanly
   let W, H, cx, cy, dpr = window.devicePixelRatio || 1;
 
   function resize() {
@@ -675,6 +676,9 @@
       document.querySelectorAll('.sim-planet-list li').forEach(x => x.classList.toggle('focused', x.dataset.id === state.focus));
     }
   });
+
+  /* prime the HUD immediately so the date is visible before the first rAF */
+  updateReadouts();
 
   requestAnimationFrame(frame);
 })();

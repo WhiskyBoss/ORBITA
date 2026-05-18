@@ -15,7 +15,9 @@
 (function () {
   'use strict';
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = (typeof window.matchMedia === 'function')
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false;
   const isMobile = window.innerWidth < 900;
 
   /* ============= Planet card cursor glow ============= */
@@ -156,8 +158,9 @@
 
   /* ============= Canvas starfield ============= */
   const bg = document.querySelector('canvas.bg-canvas');
-  if (bg && !reduceMotion) {
-    const ctx = bg.getContext('2d');
+  const bgCtx = bg && typeof bg.getContext === 'function' ? bg.getContext('2d') : null;
+  if (bg && bgCtx && !reduceMotion) {
+    const ctx = bgCtx;
     let w, h, dpr = window.devicePixelRatio || 1;
     let stars = [], comets = [];
 
