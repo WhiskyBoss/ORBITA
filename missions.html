@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missions — ORBITA</title>
+<meta name="description" content="Full archive of selected solar-system missions, from Sputnik to Europa Clipper. Filter by destination, agency, and era.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Cpath d='M16 4 L20 14 L28 16 L20 18 L16 28 L12 18 L4 16 L12 14 Z' fill='%23f0c14a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<canvas class="bg-canvas"></canvas>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="moons.html">Moons</a></li>
+    <li><a href="missions.html" class="is-active">Missions</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<main class="missions-page">
+
+  <div class="section-head left">
+    <div class="label">— Mission archive · 38 entries · 1957–2024</div>
+    <h2>Things we have <span class="italic">sent</span><br>out there.</h2>
+    <p>A selective archive of solar-system missions. We chose the ones that changed what we thought about a place. Filter by target.</p>
+  </div>
+
+  <div class="missions-filter">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="moon">Moon</button>
+    <button data-filter="mercury">Mercury</button>
+    <button data-filter="venus">Venus</button>
+    <button data-filter="earth">Earth</button>
+    <button data-filter="mars">Mars</button>
+    <button data-filter="asteroids">Asteroids · Comets</button>
+    <button data-filter="jupiter">Jupiter</button>
+    <button data-filter="saturn">Saturn</button>
+    <button data-filter="outer">Outer · KBO</button>
+    <button data-filter="sun">Sun</button>
+  </div>
+
+  <div class="timeline">
+
+    <div class="mission" data-tags="earth" id="m-1957-sputnik1">
+      <div class="mission-year">1957</div>
+      <div>
+        <div class="mission-name">Sputnik 1 <span class="agency">USSR</span></div>
+        <div class="mission-target">→ Earth orbit · 21 days of beeping <span class="mission-status re-entered">Re-entered</span></div>
+        <div class="mission-note">First artificial satellite. 84 kg, 58 cm diameter, four radio antennas. Burned up on re-entry January 1958. Started the Space Age and the Space Race.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="moon" id="m-1959-luna2">
+      <div class="mission-year">1959</div>
+      <div>
+        <div class="mission-name">Luna 2 <span class="agency">USSR</span></div>
+        <div class="mission-target">→ Lunar impact <span class="mission-status impacted">Impacted</span></div>
+        <div class="mission-note">First spacecraft to reach another celestial body. Confirmed the Moon had no significant magnetic field and was not surrounded by a radiation belt.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="venus" id="m-1962-mariner2">
+      <div class="mission-year">1962</div>
+      <div>
+        <div class="mission-name">Mariner 2 <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Venus flyby · 34,773 km <span class="mission-status heliocentric">Heliocentric</span></div>
+        <div class="mission-note">First successful interplanetary spacecraft. Detected Venus's hot surface and confirmed it had no magnetic field. 109 days from Earth to Venus.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-1965-mariner4">
+      <div class="mission-year">1965</div>
+      <div>
+        <div class="mission-name">Mariner 4 <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mars flyby · first images <span class="mission-status heliocentric">Heliocentric</span></div>
+        <div class="mission-note">Returned 21 grainy photos of the Martian surface. Showed cratered, lunar-like terrain. Disappointed everyone hoping for canals and forests. Set the tone for Mars science for 30 years.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="moon" id="m-1969-apollo11">
+      <div class="mission-year">1969</div>
+      <div>
+        <div class="mission-name">Apollo 11 <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Lunar landing · Sea of Tranquillity <span class="mission-status returned">Returned</span></div>
+        <div class="mission-note">First crewed landing on another world. Armstrong and Aldrin spent 21h 36m on the surface. Collected 21.55 kg of lunar material. Watched live by ~650 million people.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="jupiter outer" id="m-1972-pioneer10">
+      <div class="mission-year">1972</div>
+      <div>
+        <div class="mission-name">Pioneer 10 <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Jupiter · first to outer system <span class="mission-status inert">Inert</span></div>
+        <div class="mission-note">First spacecraft to traverse the asteroid belt; first Jupiter flyby (1973). Carries a plaque depicting humans and Earth's position. Last contact 2003.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mercury venus" id="m-1973-mariner10">
+      <div class="mission-year">1973</div>
+      <div>
+        <div class="mission-name">Mariner 10 <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Venus, then three Mercury flybys <span class="mission-status inert">Inert</span></div>
+        <div class="mission-note">First mission to use a gravity assist (Venus, to reach Mercury). Mapped about 45% of Mercury. Three encounters before exhaustion.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="venus" id="m-1975-venera9">
+      <div class="mission-year">1975</div>
+      <div>
+        <div class="mission-name">Venera 9 <span class="agency">USSR</span></div>
+        <div class="mission-target">→ Venus surface · 53 minutes <span class="mission-status surface">Surface</span></div>
+        <div class="mission-note">First image from the surface of another planet. The lander photographed a rocky, basaltic landscape under hellish conditions before failing.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-1976-viking">
+      <div class="mission-year">1976</div>
+      <div>
+        <div class="mission-name">Viking 1 & 2 <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mars surface · biology experiments <span class="mission-status surface">Surface</span></div>
+        <div class="mission-note">First successful Mars landers. Carried four life-detection experiments. The results were ambiguous and remain debated. Viking 1 lasted six years on the surface.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="jupiter saturn outer" id="m-1977-voyager">
+      <div class="mission-year">1977</div>
+      <div>
+        <div class="mission-name">Voyager 1 & 2 <span class="agency">NASA · JPL</span></div>
+        <div class="mission-target">→ Grand Tour · interstellar <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">The Grand Tour of the outer planets. Voyager 2 is the only spacecraft ever to visit Uranus (1986) and Neptune (1989). Both have crossed the heliopause. Each carries a Golden Record of Earth's sounds, music, and images, intended for any intelligence that might find them in the next billion years.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="jupiter" id="m-1989-galileo">
+      <div class="mission-year">1989</div>
+      <div>
+        <div class="mission-name">Galileo <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Jupiter orbit · atmospheric probe <span class="mission-status disposed">Disposed</span></div>
+        <div class="mission-note">First Jupiter orbiter. Released an atmospheric probe in 1995 that returned 58 minutes of data. Discovered evidence of subsurface oceans on Europa and Callisto. Disposed by atmospheric entry into Jupiter, 2003, to avoid contaminating Europa.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="venus" id="m-1989-magellan">
+      <div class="mission-year">1989</div>
+      <div>
+        <div class="mission-name">Magellan <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Venus radar mapping <span class="mission-status disposed">Disposed</span></div>
+        <div class="mission-note">Mapped 98% of Venus's surface by radar through the clouds, at resolutions as fine as 100 m. Made the planet visible for the first time. Burned up in the Venusian atmosphere, 1994.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="earth" id="m-1990-hubble">
+      <div class="mission-year">1990</div>
+      <div>
+        <div class="mission-name">Hubble Space Telescope <span class="agency">NASA · ESA</span></div>
+        <div class="mission-target">→ Earth orbit · 547 km <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">Has imaged every planet from its orbit at 547 km altitude. Tracks atmospheric changes on Jupiter and Neptune annually. Will eventually re-enter; the question is when.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="saturn" id="m-1997-cassini">
+      <div class="mission-year">1997</div>
+      <div>
+        <div class="mission-name">Cassini–Huygens <span class="agency">NASA · ESA · ASI</span></div>
+        <div class="mission-target">→ Saturn / Titan · 13-year orbit <span class="mission-status disposed">Disposed</span></div>
+        <div class="mission-note">The most successful planetary mission of its era. 294 orbits of Saturn, 162 targeted flybys of moons, the Huygens lander on Titan (only landing in the outer solar system). Ended with a deliberate plunge into Saturn's atmosphere on 15 September 2017.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-1997-pathfinder">
+      <div class="mission-year">1997</div>
+      <div>
+        <div class="mission-name">Mars Pathfinder <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mars · first rover (Sojourner) <span class="mission-status surface">Surface</span></div>
+        <div class="mission-note">First Mars rover. Used an airbag landing system that became standard. Sojourner: 10.6 kg, microwave-sized, returned 17,000 images in 84 days.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-2003-marsexpress">
+      <div class="mission-year">2003</div>
+      <div>
+        <div class="mission-name">Mars Express <span class="agency">ESA</span></div>
+        <div class="mission-target">→ Mars orbit · still active <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">Europe's first Mars mission. Discovered methane plumes (whose origin remains contested) and, via the MARSIS radar, possible liquid water lakes beneath the south polar cap.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-2003-spirit">
+      <div class="mission-year">2003</div>
+      <div>
+        <div class="mission-name">Spirit & Opportunity <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mars · twin rovers <span class="mission-status inert">Inert</span></div>
+        <div class="mission-note">Designed for 90 sols. Spirit lasted 6 years, Opportunity 15. Confirmed Mars once had standing water. Last signal from Opportunity: "My battery is low and it's getting dark." (paraphrase).</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mercury" id="m-2004-messenger">
+      <div class="mission-year">2004</div>
+      <div>
+        <div class="mission-name">MESSENGER <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mercury orbit <span class="mission-status impacted">Impacted</span></div>
+        <div class="mission-note">First Mercury orbiter. 4,105 orbits over four years. Confirmed water ice in permanently shadowed polar craters. Ended with planned surface impact, 2015.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="asteroids" id="m-2004-rosetta">
+      <div class="mission-year">2004</div>
+      <div>
+        <div class="mission-name">Rosetta <span class="agency">ESA</span></div>
+        <div class="mission-target">→ Comet 67P/Churyumov–Gerasimenko <span class="mission-status disposed">Disposed</span></div>
+        <div class="mission-note">First spacecraft to orbit a comet. The Philae lander touched down in 2014 (bounced twice, ended up in shadow, but operated for 60 hours). Mission ended with controlled descent onto the comet in 2016.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="outer" id="m-2006-newhorizons">
+      <div class="mission-year">2006</div>
+      <div>
+        <div class="mission-name">New Horizons <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Pluto · KBO Arrokoth <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">First (and so far only) Pluto flyby, July 2015. Revealed Pluto as a geologically active world with mountains of water ice and nitrogen glaciers. Continues into the Kuiper Belt; visited Arrokoth in 2019.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="earth" id="m-2009-kepler">
+      <div class="mission-year">2009</div>
+      <div>
+        <div class="mission-name">Kepler <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Heliocentric · exoplanet survey <span class="mission-status inert">Inert</span></div>
+        <div class="mission-note">Discovered 2,600+ exoplanets by watching for transits. Demonstrated that small rocky planets are the norm, not the exception. Decommissioned 2018.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="jupiter" id="m-2011-juno">
+      <div class="mission-year">2011</div>
+      <div>
+        <div class="mission-name">Juno <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Jupiter polar orbit <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">Polar orbiter measuring Jupiter's gravity, magnetic field, and internal structure. Confirmed Jupiter has a "fuzzy core" — not a sharp boundary but a gradient. Now also flying past Europa and Ganymede.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-2011-curiosity">
+      <div class="mission-year">2011</div>
+      <div>
+        <div class="mission-name">Curiosity <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mars · Gale Crater <span class="mission-status surface">Surface</span></div>
+        <div class="mission-note">Car-sized nuclear-powered rover. Confirmed Mars once had habitable conditions in Gale Crater. Has been operating since 2012, with no end date in sight.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="asteroids" id="m-2014-hayabusa2">
+      <div class="mission-year">2014</div>
+      <div>
+        <div class="mission-name">Hayabusa 2 <span class="agency">JAXA</span></div>
+        <div class="mission-target">→ Asteroid Ryugu · sample return <span class="mission-status returned">Returned</span></div>
+        <div class="mission-note">Returned 5.4 g of asteroid material to Earth in 2020. Analysis found amino acids and water-bearing minerals — supporting models where Earth's water came from asteroids.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="asteroids" id="m-2016-osiris">
+      <div class="mission-year">2016</div>
+      <div>
+        <div class="mission-name">OSIRIS-REx <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Asteroid Bennu · sample return <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">Returned 121.6 g of Bennu in September 2023 — by far the largest asteroid sample ever returned. Now redirected as OSIRIS-APEX to study Apophis after its close Earth approach in 2029.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="sun" id="m-2018-parker">
+      <div class="mission-year">2018</div>
+      <div>
+        <div class="mission-name">Parker Solar Probe <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Solar corona · 6.9M km <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">The closest any human-made object has come to the Sun: 6.9 million km in December 2024. Inside the corona itself. Travels at 692,000 km/h at perihelion — fastest object ever built.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mercury" id="m-2018-bepi">
+      <div class="mission-year">2018</div>
+      <div>
+        <div class="mission-name">BepiColombo <span class="agency">ESA · JAXA</span></div>
+        <div class="mission-target">→ Mercury · two orbiters <span class="mission-status en-route">En route</span></div>
+        <div class="mission-note">Joint ESA-JAXA mission carrying two separate orbiters. Six Mercury flybys before arrival. Final orbit insertion: late 2026.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-2018-insight">
+      <div class="mission-year">2018</div>
+      <div>
+        <div class="mission-name">InSight <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mars · seismology <span class="mission-status inert">Inert</span></div>
+        <div class="mission-note">First mission to listen to a planet's interior. Recorded 1,300+ marsquakes. Detected the boundary of Mars's liquid outer core. Ended 2022 when dust covered its solar panels.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-2020-perseverance">
+      <div class="mission-year">2020</div>
+      <div>
+        <div class="mission-name">Perseverance / Ingenuity <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Mars · Jezero Crater · sample cache <span class="mission-status surface">Surface</span></div>
+        <div class="mission-note">Caching rock samples for return to Earth in the 2030s. Ingenuity, the first powered aircraft on another planet, flew 72 sorties before its blades were damaged in early 2024.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="mars" id="m-2020-tianwen">
+      <div class="mission-year">2020</div>
+      <div>
+        <div class="mission-name">Tianwen-1 / Zhurong <span class="agency">CNSA</span></div>
+        <div class="mission-target">→ Mars · orbiter + lander + rover <span class="mission-status surface">Surface</span></div>
+        <div class="mission-note">China's first Mars mission. Combined an orbiter, lander, and rover on a single launch — a feat no other nation had attempted on first attempt.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="earth" id="m-2021-jwst">
+      <div class="mission-year">2021</div>
+      <div>
+        <div class="mission-name">JWST <span class="agency">NASA · ESA · CSA</span></div>
+        <div class="mission-target">→ L2 Lagrange point <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">The James Webb Space Telescope. Operates at L2, 1.5 million km from Earth. Infrared imaging of Mars, Jupiter, Saturn, Uranus, Neptune, and exoplanet atmospheres. Will likely run until ~2040.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="asteroids" id="m-2021-lucy">
+      <div class="mission-year">2021</div>
+      <div>
+        <div class="mission-name">Lucy <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Jupiter Trojans <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">Will fly past 11 asteroids over 12 years — more individual asteroids than any prior mission combined. Targets include several Trojans (asteroids in Jupiter's L4 and L5 Lagrange points).</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="asteroids" id="m-2022-dart">
+      <div class="mission-year">2022</div>
+      <div>
+        <div class="mission-name">DART <span class="agency">NASA · APL</span></div>
+        <div class="mission-target">→ Dimorphos · planetary defence <span class="mission-status impacted">Impacted</span></div>
+        <div class="mission-note">First demonstration of asteroid deflection. Crashed into the moonlet Dimorphos at 22,500 km/h, shortening its orbital period around Didymos by 33 minutes — far more than predicted.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="moon" id="m-2022-artemis1">
+      <div class="mission-year">2022</div>
+      <div>
+        <div class="mission-name">Artemis I <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Lunar flyby (uncrewed) <span class="mission-status returned">Returned</span></div>
+        <div class="mission-note">First flight of the Space Launch System (SLS) and Orion. Uncrewed lunar flyby test. Artemis II (crewed flyby) is the next planned step.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="jupiter" id="m-2023-juice">
+      <div class="mission-year">2023</div>
+      <div>
+        <div class="mission-name">JUICE <span class="agency">ESA</span></div>
+        <div class="mission-target">→ Jupiter / icy moons · ETA 2031 <span class="mission-status en-route">En route</span></div>
+        <div class="mission-note">JUpiter ICy moons Explorer. Will tour Europa, Callisto, and finally settle into orbit around Ganymede — the first orbiter ever around a moon other than ours.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="sun" id="m-2023-aditya">
+      <div class="mission-year">2023</div>
+      <div>
+        <div class="mission-name">Aditya-L1 <span class="agency">ISRO</span></div>
+        <div class="mission-target">→ Sun · L1 Lagrange point <span class="mission-status operating">Operating</span></div>
+        <div class="mission-note">India's first solar observatory. Studies the corona, solar wind, and coronal mass ejections from the L1 point, 1.5 million km Sunward of Earth.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="jupiter" id="m-2024-europaclipper">
+      <div class="mission-year">2024</div>
+      <div>
+        <div class="mission-name">Europa Clipper <span class="agency">NASA</span></div>
+        <div class="mission-target">→ Europa · ETA 2030 <span class="mission-status en-route">En route</span></div>
+        <div class="mission-note">Will perform 49 close flybys of Europa, characterising its ice shell and the subsurface ocean. Heaviest planetary spacecraft NASA has ever built. Arrival 2030.</div>
+      </div>
+    </div>
+
+    <div class="mission" data-tags="asteroids" id="m-2024-hera">
+      <div class="mission-year">2024</div>
+      <div>
+        <div class="mission-name">Hera <span class="agency">ESA</span></div>
+        <div class="mission-target">→ Didymos / Dimorphos · post-DART <span class="mission-status en-route">En route</span></div>
+        <div class="mission-note">The follow-up to DART. Will measure the crater geometry, mass distribution, and detailed orbital change of Dimorphos. Arrival 2026.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <section style="margin-top: 5rem; padding: 3rem 0; border-top: 1px solid var(--hull);">
+    <div class="section-head left">
+      <h2>By <span class="italic">agency</span>.</h2>
+      <p>Spacecraft launched by national programmes that have visited bodies other than Earth.</p>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row"><span class="label">NASA</span><span class="track"><span class="fill" style="width: 100%;"></span></span><span class="v">~ 100+</span></div>
+      <div class="bar-row"><span class="label">USSR/Russia</span><span class="track"><span class="fill" style="width: 38%;"></span></span><span class="v">~ 38</span></div>
+      <div class="bar-row"><span class="label">ESA</span><span class="track"><span class="fill" style="width: 14%;"></span></span><span class="v">~ 14</span></div>
+      <div class="bar-row"><span class="label">JAXA</span><span class="track"><span class="fill" style="width: 9%;"></span></span><span class="v">~ 9</span></div>
+      <div class="bar-row"><span class="label">CNSA</span><span class="track"><span class="fill" style="width: 7%;"></span></span><span class="v">~ 7</span></div>
+      <div class="bar-row"><span class="label">ISRO</span><span class="track"><span class="fill" style="width: 4%;"></span></span><span class="v">~ 4</span></div>
+      <div class="bar-row"><span class="label">UAE / others</span><span class="track"><span class="fill" style="width: 3%;"></span></span><span class="v">~ 3</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>O<span class="italic">rbita</span></h3><p>An interactive guide to the solar system.</p></div>
+    <div><h4>Planets</h4><ul><li><a href="mercury.html">Mercury</a></li><li><a href="venus.html">Venus</a></li><li><a href="earth.html">Earth</a></li><li><a href="mars.html">Mars</a></li><li><a href="jupiter.html">Jupiter</a></li><li><a href="saturn.html">Saturn</a></li><li><a href="uranus.html">Uranus</a></li><li><a href="neptune.html">Neptune</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="simulator.html">Simulator</a></li><li><a href="compare.html">Compare</a></li><li><a href="moons.html">Moons</a></li><li><a href="dwarfs.html">Dwarfs</a></li></ul></div>
+    <div><h4>Reference</h4><ul><li><a href="missions.html">Missions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 ORBITA</div><div>Mission archive · 38 entries</div></div>
+</footer>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

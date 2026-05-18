@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dwarf planets — ORBITA</title>
+<meta name="description" content="Dwarf planets, asteroids, comets, KBOs. The Solar System has eight planets and a great many other things.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ccircle cx='10' cy='14' r='4' fill='%23d8b89c'/%3E%3Ccircle cx='22' cy='20' r='3' fill='%23a07060'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<canvas class="bg-canvas"></canvas>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="moons.html">Moons</a></li>
+    <li><a href="missions.html">Missions</a></li>
+    <li><a href="dwarfs.html" class="is-active">Dwarfs</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<main class="dwarfs-page">
+
+  <div class="section-head left">
+    <div class="label">— Beyond the eight · dwarfs · belts · clouds</div>
+    <h2>The <span class="italic">small</span> worlds<br>and the cold dark.</h2>
+    <p>The Solar System has eight planets and a great many other things. There are five IAU-recognised dwarf planets; several more candidates. There are hundreds of thousands of catalogued asteroids and Kuiper Belt Objects, and probably a trillion comets out in the Oort Cloud.</p>
+  </div>
+
+  <h2 style="font-family: var(--f-serif); font-size: 2.2rem; font-weight: 400; margin: 4rem 0 1.5rem;">The five IAU dwarfs · <span style="font-style: italic; color: var(--gold);">and three candidates</span></h2>
+
+  <div class="dwarfs-grid">
+
+    <a class="dwarf-card" id="ceres">
+      <div class="dwarf-art ceres"></div>
+      <div class="dwarf-name">Ceres</div>
+      <div class="dwarf-meta">Discovered 1801 · <span class="loc">Asteroid Belt</span> · 940 km</div>
+      <div class="dwarf-meta">Year: 4.60 yr · No moons</div>
+      <div class="dwarf-note">The largest object in the asteroid belt, and the first asteroid ever discovered (originally classified as a planet). Has a tenuous water-vapour atmosphere and bright spots in Occator Crater made of salt deposits. Visited by Dawn (2015–18).</div>
+    </a>
+
+    <a class="dwarf-card" id="pluto">
+      <div class="dwarf-art pluto"></div>
+      <div class="dwarf-name">Pluto</div>
+      <div class="dwarf-meta">Discovered 1930 · <span class="loc">Kuiper Belt</span> · 2,376 km</div>
+      <div class="dwarf-meta">Year: 248 yr · 5 moons</div>
+      <div class="dwarf-note">Reclassified as a dwarf planet in 2006. The famous heart-shaped Tombaugh Regio is a basin of nitrogen ice that convectively cycles on timescales of decades. Pluto has an atmosphere when near perihelion — that freezes out when it recedes. Visited by New Horizons (2015).</div>
+    </a>
+
+    <a class="dwarf-card" id="haumea">
+      <div class="dwarf-art haumea"></div>
+      <div class="dwarf-name">Haumea</div>
+      <div class="dwarf-meta">Discovered 2004 · <span class="loc">Kuiper Belt</span> · 1,632 × 1,000 km</div>
+      <div class="dwarf-meta">Year: 285 yr · 2 moons · 1 ring</div>
+      <div class="dwarf-note">Egg-shaped because it spins so fast (one rotation every 3.9 hours) — among the fastest-rotating large bodies known. Has a ring system, discovered in 2017. Two moons, Hi'iaka and Namaka.</div>
+    </a>
+
+    <a class="dwarf-card" id="makemake">
+      <div class="dwarf-art makemake"></div>
+      <div class="dwarf-name">Makemake</div>
+      <div class="dwarf-meta">Discovered 2005 · <span class="loc">Kuiper Belt</span> · 1,430 km</div>
+      <div class="dwarf-meta">Year: 306 yr · 1 moon</div>
+      <div class="dwarf-note">Red methane-frost surface, similar to Pluto's outer regions. One known moon, MK2, discovered in 2016 and remarkably dark — possibly carbon-rich.</div>
+    </a>
+
+    <a class="dwarf-card" id="eris">
+      <div class="dwarf-art eris"></div>
+      <div class="dwarf-name">Eris</div>
+      <div class="dwarf-meta">Discovered 2005 · <span class="loc">Scattered Disc</span> · 2,326 km</div>
+      <div class="dwarf-meta">Year: 559 yr · 1 moon</div>
+      <div class="dwarf-note">The discovery that triggered Pluto's reclassification. Eris is slightly more massive than Pluto, though nearly the same size. Highly elliptical orbit. One moon, Dysnomia.</div>
+    </a>
+
+    <a class="dwarf-card" id="gonggong">
+      <div class="dwarf-art gonggong"></div>
+      <div class="dwarf-name">Gonggong</div>
+      <div class="dwarf-meta">Discovered 2007 · <span class="loc">Scattered Disc</span> · 1,230 km</div>
+      <div class="dwarf-meta">Year: 553 yr · 1 moon</div>
+      <div class="dwarf-note">Candidate dwarf planet, not yet IAU-confirmed. Reddish methane-ice surface. Has one known moon, Xiangliu.</div>
+    </a>
+
+    <a class="dwarf-card" id="quaoar">
+      <div class="dwarf-art quaoar"></div>
+      <div class="dwarf-name">Quaoar</div>
+      <div class="dwarf-meta">Discovered 2002 · <span class="loc">Kuiper Belt</span> · 1,110 km</div>
+      <div class="dwarf-meta">Year: 288 yr · 1 moon · 2 rings</div>
+      <div class="dwarf-note">The first KBO found to have a ring system (announced 2023). The ring sits unusually far out, beyond what current Roche-limit theory predicts — which is a small but real puzzle for ring physics.</div>
+    </a>
+
+    <a class="dwarf-card" id="sedna">
+      <div class="dwarf-art sedna"></div>
+      <div class="dwarf-name">Sedna</div>
+      <div class="dwarf-meta">Discovered 2003 · <span class="loc">Inner Oort Cloud</span> · 1,000 km</div>
+      <div class="dwarf-meta">Year: 11,400 yr · No moons</div>
+      <div class="dwarf-note">Reddest object in the Solar System after Mars. Extremely elliptical orbit — aphelion is 937 AU, perihelion 76 AU. Currently near its perihelion (a once-in-11,400-year event). Last time it was this close, the Younger Dryas had just ended.</div>
+    </a>
+
+  </div>
+
+  <h2 style="font-family: var(--f-serif); font-size: 2.2rem; font-weight: 400; margin: 5rem 0 1.5rem;">The <span style="font-style: italic; color: var(--gold);">belts</span> and clouds</h2>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;">
+
+    <div class="dwarf-card" style="padding: 2.5rem;">
+      <div class="dwarf-name">Asteroid Belt</div>
+      <div class="dwarf-meta">2.2 – 3.2 AU · between Mars and Jupiter</div>
+      <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); margin-top: 1rem; line-height: 1.7;">
+        Roughly 1 million asteroids larger than 1 km, total mass about 3% of the Moon. Spread over a vast volume, so spacecraft pass through it without difficulty. Ceres, Vesta, Pallas, and Hygiea hold most of the mass. Not the remains of a destroyed planet — just material that never coalesced because of Jupiter's gravity.
+      </p>
+    </div>
+
+    <div class="dwarf-card" style="padding: 2.5rem;">
+      <div class="dwarf-name">Kuiper Belt</div>
+      <div class="dwarf-meta">30 – 50 AU · beyond Neptune</div>
+      <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); margin-top: 1rem; line-height: 1.7;">
+        A disc of icy bodies left over from the early Solar System. Home to Pluto, Haumea, Makemake, Quaoar, and around 100,000 catalogued KBOs larger than 100 km. Where short-period comets come from. Triton is a captured KBO.
+      </p>
+    </div>
+
+    <div class="dwarf-card" style="padding: 2.5rem;">
+      <div class="dwarf-name">Scattered Disc</div>
+      <div class="dwarf-meta">30 – 1,000 AU · highly inclined orbits</div>
+      <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); margin-top: 1rem; line-height: 1.7;">
+        Objects on highly elliptical and inclined orbits that have been "scattered" gravitationally by Neptune. Eris and Gonggong are members. Hypothetical Planet Nine, if it exists, would shepherd extreme scattered-disc objects into clustered orbits.
+      </p>
+    </div>
+
+    <div class="dwarf-card" style="padding: 2.5rem;">
+      <div class="dwarf-name">Oort Cloud</div>
+      <div class="dwarf-meta">2,000 – 200,000 AU · spherical shell</div>
+      <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); margin-top: 1rem; line-height: 1.7;">
+        A roughly spherical shell containing perhaps a trillion icy bodies, gravitationally bound to the Sun but only weakly. The source of long-period comets. The outer edge marks the practical limit of the Sun's gravitational dominion. No spacecraft has reached it; Voyager 1 will take ~300 years to enter the inner Oort Cloud.
+      </p>
+    </div>
+
+  </div>
+
+  <h2 style="font-family: var(--f-serif); font-size: 2.2rem; font-weight: 400; margin: 5rem 0 1.5rem;">Famous <span style="font-style: italic; color: var(--gold);">comets</span></h2>
+
+  <div class="bars" style="margin-top: 2rem;">
+    <div class="bar-row"><span class="label">Halley</span><span class="track"><span class="fill" style="width: 50%;"></span></span><span class="v">76 yr</span></div>
+    <div class="bar-row"><span class="label">Encke</span><span class="track"><span class="fill" style="width: 4%;"></span></span><span class="v">3.3 yr</span></div>
+    <div class="bar-row"><span class="label">Hale-Bopp</span><span class="track"><span class="fill" style="width: 88%;"></span></span><span class="v">~2,500 yr</span></div>
+    <div class="bar-row"><span class="label">Hyakutake</span><span class="track"><span class="fill" style="width: 95%;"></span></span><span class="v">70,000 yr</span></div>
+    <div class="bar-row"><span class="label">67P/CG</span><span class="track"><span class="fill" style="width: 5%;"></span></span><span class="v">6.4 yr</span></div>
+    <div class="bar-row"><span class="label">NEOWISE</span><span class="track"><span class="fill" style="width: 80%;"></span></span><span class="v">6,800 yr</span></div>
+    <div class="bar-row"><span class="label">Tsuchinshan-ATLAS</span><span class="track"><span class="fill" style="width: 98%;"></span></span><span class="v">unbound</span></div>
+  </div>
+
+  <p style="font-family: var(--f-serif); font-style: italic; color: var(--star-dim); margin-top: 2rem; line-height: 1.7; max-width: 50rem;">
+    Comets are dirty snowballs — agglomerations of dust and frozen volatiles (water, methane, CO₂, ammonia) left over from the formation of the Solar System. As they approach the Sun, the ices sublimate, releasing gas and dust that form the famous tail. The tail always points away from the Sun, regardless of motion direction, because it is pushed by radiation pressure and the solar wind.
+  </p>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>O<span class="italic">rbita</span></h3><p>An interactive guide to the solar system.</p></div>
+    <div><h4>Planets</h4><ul><li><a href="mercury.html">Mercury</a></li><li><a href="venus.html">Venus</a></li><li><a href="earth.html">Earth</a></li><li><a href="mars.html">Mars</a></li><li><a href="jupiter.html">Jupiter</a></li><li><a href="saturn.html">Saturn</a></li><li><a href="uranus.html">Uranus</a></li><li><a href="neptune.html">Neptune</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="simulator.html">Simulator</a></li><li><a href="compare.html">Compare</a></li><li><a href="moons.html">Moons</a></li><li><a href="dwarfs.html">Dwarfs</a></li></ul></div>
+    <div><h4>Reference</h4><ul><li><a href="missions.html">Missions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 ORBITA</div><div>Dwarfs · belts · comets</div></div>
+</footer>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

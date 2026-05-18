@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moons — ORBITA</title>
+<meta name="description" content="A guide to the notable moons of the Solar System. 290 known total, here are the ones that change the conversation.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d8d0c0'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="moons.html" class="is-active">Moons</a></li>
+    <li><a href="missions.html">Missions</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<main class="moons-page">
+
+  <div class="section-head left">
+    <div class="label">— ~290 moons known · the notable ones below</div>
+    <h2>The moons that <span class="italic">change</span> the conversation.</h2>
+    <p>We have a moon. Mars has two small ones. Jupiter has 95, Saturn has 146, Uranus has 28, Neptune has 16. Mercury and Venus have none. These are the moons that are worlds — that have weather, or geology, or oceans, or just spectacular geometry.</p>
+  </div>
+
+  <div class="moons-filter">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="Earth">Earth (1)</button>
+    <button data-filter="Mars">Mars (2)</button>
+    <button data-filter="Jupiter">Jupiter (95)</button>
+    <button data-filter="Saturn">Saturn (146)</button>
+    <button data-filter="Uranus">Uranus (28)</button>
+    <button data-filter="Neptune">Neptune (16)</button>
+    <button data-filter="Pluto">Pluto (5)</button>
+  </div>
+
+  <div class="moons-grid">
+
+    <div class="moon-card luna" id="luna" data-parent="Earth">
+      <div class="moon-art"></div>
+      <div class="moon-name">Luna</div>
+      <div class="moon-meta">Moon of <span class="parent">Earth</span> · 3,474 km</div>
+      <div class="moon-stat">Tidally locked · orbit 27.3 d · 1 g · receding 3.8 cm/yr</div>
+      <div class="moon-note">The only place humans have walked outside Earth. Stabilises Earth's axial tilt at ~23.4°. Probably formed in a giant impact ~4.5 Ga.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Mars" id="phobos">
+      <div class="moon-art" style="background: radial-gradient(circle at 30% 30%, #888070 0%, #4c4438 50%, #1c180c 100%);"></div>
+      <div class="moon-name">Phobos</div>
+      <div class="moon-meta">Moon of <span class="parent">Mars</span> · 22 km</div>
+      <div class="moon-stat">Orbit 7.66 h · subsynchronous · doomed</div>
+      <div class="moon-note">Orbits below synchronous altitude — slowly spiralling inward. Will be torn apart by tidal forces or impact Mars in ~50 million years.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Mars" id="deimos">
+      <div class="moon-art" style="background: radial-gradient(circle at 30% 30%, #aca088 0%, #6c5c44 50%, #2c2418 100%);"></div>
+      <div class="moon-name">Deimos</div>
+      <div class="moon-meta">Moon of <span class="parent">Mars</span> · 12 km</div>
+      <div class="moon-stat">Orbit 30.3 h · slowly receding</div>
+      <div class="moon-note">The smaller, outer Martian moon. Smooth and dust-covered. Likely a captured asteroid or a remnant of a larger lost satellite.</div>
+    </div>
+
+    <div class="moon-card io" data-parent="Jupiter" id="io">
+      <div class="moon-art"></div>
+      <div class="moon-name">Io</div>
+      <div class="moon-meta">Moon of <span class="parent">Jupiter</span> · 3,643 km</div>
+      <div class="moon-stat">400+ active volcanoes · sulphur surface · 1.77 d orbit</div>
+      <div class="moon-note">The most volcanically active body in the Solar System. Heated by tidal flexing from Jupiter and the Laplace resonance with Europa and Ganymede. Plumes 500 km tall.</div>
+    </div>
+
+    <div class="moon-card europa" data-parent="Jupiter" id="europa">
+      <div class="moon-art"></div>
+      <div class="moon-name">Europa</div>
+      <div class="moon-meta">Moon of <span class="parent">Jupiter</span> · 3,122 km</div>
+      <div class="moon-stat">Subsurface ocean · 100 km deep · 2× Earth's water</div>
+      <div class="moon-note">Smooth icy crust over a global liquid water ocean, kept warm by tidal heating. One of the most promising astrobiology targets. Europa Clipper arrives 2030.</div>
+    </div>
+
+    <div class="moon-card ganymede" data-parent="Jupiter" id="ganymede">
+      <div class="moon-art"></div>
+      <div class="moon-name">Ganymede</div>
+      <div class="moon-meta">Moon of <span class="parent">Jupiter</span> · 5,268 km</div>
+      <div class="moon-stat">Larger than Mercury · own magnetic field · 7.15 d orbit</div>
+      <div class="moon-note">The largest moon in the Solar System — bigger than the planet Mercury. The only moon with its own intrinsic magnetic field. JUICE will orbit it from 2034.</div>
+    </div>
+
+    <div class="moon-card callisto" data-parent="Jupiter" id="callisto">
+      <div class="moon-art"></div>
+      <div class="moon-name">Callisto</div>
+      <div class="moon-meta">Moon of <span class="parent">Jupiter</span> · 4,821 km</div>
+      <div class="moon-stat">Most heavily cratered object known · ancient surface</div>
+      <div class="moon-note">Geologically inactive, undisturbed for 4 billion years. Possible subsurface ocean. Outside Jupiter's worst radiation belt — proposed as a base for crewed Jupiter missions.</div>
+    </div>
+
+    <div class="moon-card titan" data-parent="Saturn" id="titan">
+      <div class="moon-art"></div>
+      <div class="moon-name">Titan</div>
+      <div class="moon-meta">Moon of <span class="parent">Saturn</span> · 5,149 km</div>
+      <div class="moon-stat">Atmosphere 1.5× Earth's · liquid CH₄ lakes · weather</div>
+      <div class="moon-note">The only moon with a thick atmosphere. Methane rivers, ethane lakes, hydrocarbon dunes. Cassini-Huygens landed there in 2005. NASA's Dragonfly rotorcraft arrives 2034.</div>
+    </div>
+
+    <div class="moon-card enceladus" data-parent="Saturn" id="enceladus">
+      <div class="moon-art"></div>
+      <div class="moon-name">Enceladus</div>
+      <div class="moon-meta">Moon of <span class="parent">Saturn</span> · 504 km</div>
+      <div class="moon-stat">Cryovolcanic plumes · subsurface ocean · feeds E ring</div>
+      <div class="moon-note">Water vapour plumes erupt from south-pole "tiger stripes". The plume material contains organic molecules and salt — coming straight from a habitable subsurface ocean.</div>
+    </div>
+
+    <div class="moon-card mimas" data-parent="Saturn" id="mimas">
+      <div class="moon-art"></div>
+      <div class="moon-name">Mimas</div>
+      <div class="moon-meta">Moon of <span class="parent">Saturn</span> · 396 km</div>
+      <div class="moon-stat">Herschel crater (130 km) · subsurface ocean confirmed 2024</div>
+      <div class="moon-note">The "Death Star moon" — dominated by a single enormous crater. A 2024 study confirmed a young subsurface liquid water ocean. The Solar System has more habitable real estate than we thought.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Saturn" id="iapetus">
+      <div class="moon-art" style="background: linear-gradient(90deg, #1c1814 0%, #1c1814 50%, #d8d0c0 50%, #d8d0c0 100%); box-shadow: inset -10px -10px 20px rgba(0,0,0,0.4);"></div>
+      <div class="moon-name">Iapetus</div>
+      <div class="moon-meta">Moon of <span class="parent">Saturn</span> · 1,469 km</div>
+      <div class="moon-stat">Two-toned · 20-km equatorial ridge</div>
+      <div class="moon-note">One hemisphere is bright ice, the other dark dust collected by orbit through Saturn's outer ring debris. A walnut-like equatorial ridge runs 1,300 km. Unique.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Saturn" id="rhea">
+      <div class="moon-art" style="background: radial-gradient(circle at 30% 30%, #d0d0d8 0%, #908890 50%, #383038 100%);"></div>
+      <div class="moon-name">Rhea</div>
+      <div class="moon-meta">Moon of <span class="parent">Saturn</span> · 1,527 km</div>
+      <div class="moon-stat">Second-largest Saturnian moon · possible faint ring</div>
+      <div class="moon-note">Heavily cratered ice ball. In 2008 Cassini detected a possible debris ring around Rhea — would make it the only moon known to have one — but it has never been imaged.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Uranus" id="miranda">
+      <div class="moon-art" style="background: radial-gradient(circle at 30% 30%, #d0c8c0 0%, #786870 50%, #281e28 100%);"></div>
+      <div class="moon-name">Miranda</div>
+      <div class="moon-meta">Moon of <span class="parent">Uranus</span> · 471 km</div>
+      <div class="moon-stat">Verona Rupes: 20-km cliff (tallest known)</div>
+      <div class="moon-note">Frankenstein-stitched terrain: parts of the surface look like distinct geological worlds smashed together. Verona Rupes is a 20-km cliff — fall off it on Earth gravity and you'd reach terminal velocity halfway down.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Uranus" id="titania">
+      <div class="moon-art" style="background: radial-gradient(circle at 30% 30%, #b8b0a8 0%, #685850 50%, #1c1418 100%);"></div>
+      <div class="moon-name">Titania</div>
+      <div class="moon-meta">Moon of <span class="parent">Uranus</span> · 1,578 km</div>
+      <div class="moon-stat">Largest Uranian moon · canyon systems</div>
+      <div class="moon-note">Largest moon of Uranus. Mottled with impact craters but also fault scarps and canyons that suggest past geological activity.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Uranus" id="oberon">
+      <div class="moon-art" style="background: radial-gradient(circle at 30% 30%, #a89c98 0%, #585048 50%, #1c1814 100%);"></div>
+      <div class="moon-name">Oberon</div>
+      <div class="moon-meta">Moon of <span class="parent">Uranus</span> · 1,523 km</div>
+      <div class="moon-stat">Outermost major moon · ancient surface</div>
+      <div class="moon-note">Heavily cratered, ancient. The dark material in crater floors may be primordial — left over from the formation of Uranus.</div>
+    </div>
+
+    <div class="moon-card triton" data-parent="Neptune" id="triton">
+      <div class="moon-art"></div>
+      <div class="moon-name">Triton</div>
+      <div class="moon-meta">Moon of <span class="parent">Neptune</span> · 2,706 km</div>
+      <div class="moon-stat">Retrograde orbit · captured KBO · cryovolcanic</div>
+      <div class="moon-note">Larger than Pluto. Orbits Neptune backwards — proof it was captured from the Kuiper Belt. Active nitrogen geysers. Pink frost. Will be torn apart in tens of millions of years.</div>
+    </div>
+
+    <div class="moon-card" data-parent="Pluto" id="charon">
+      <div class="moon-art" style="background: radial-gradient(circle at 30% 30%, #d8c0a8 0%, #806848 50%, #281c10 100%);"></div>
+      <div class="moon-name">Charon</div>
+      <div class="moon-meta">Moon of <span class="parent">Pluto</span> · 1,212 km</div>
+      <div class="moon-stat">Half the size of Pluto · barycentre is in space</div>
+      <div class="moon-note">So large relative to Pluto that the centre of mass of the Pluto-Charon system lies outside Pluto itself. By some definitions, this is a binary dwarf planet, not a planet plus moon.</div>
+    </div>
+
+  </div>
+
+  <section style="margin-top: 6rem; padding: 4rem 0; border-top: 1px solid var(--hull);">
+    <div class="section-head left">
+      <h2>By the <span class="italic">numbers</span>.</h2>
+      <p>The relative size of major Solar System moons.</p>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row"><span class="label">Ganymede</span><span class="track"><span class="fill" style="width: 100%;"></span></span><span class="v">5268 km</span></div>
+      <div class="bar-row"><span class="label">Titan</span><span class="track"><span class="fill" style="width: 97.7%;"></span></span><span class="v">5149 km</span></div>
+      <div class="bar-row"><span class="label">Callisto</span><span class="track"><span class="fill" style="width: 91.5%;"></span></span><span class="v">4821 km</span></div>
+      <div class="bar-row"><span class="label">Io</span><span class="track"><span class="fill" style="width: 69.2%;"></span></span><span class="v">3643 km</span></div>
+      <div class="bar-row"><span class="label">Luna</span><span class="track"><span class="fill" style="width: 65.9%;"></span></span><span class="v">3474 km</span></div>
+      <div class="bar-row"><span class="label">Europa</span><span class="track"><span class="fill" style="width: 59.3%;"></span></span><span class="v">3122 km</span></div>
+      <div class="bar-row"><span class="label">Triton</span><span class="track"><span class="fill" style="width: 51.4%;"></span></span><span class="v">2706 km</span></div>
+      <div class="bar-row"><span class="label">Titania</span><span class="track"><span class="fill" style="width: 30.0%;"></span></span><span class="v">1578 km</span></div>
+      <div class="bar-row"><span class="label">Rhea</span><span class="track"><span class="fill" style="width: 29.0%;"></span></span><span class="v">1527 km</span></div>
+      <div class="bar-row"><span class="label">Oberon</span><span class="track"><span class="fill" style="width: 28.9%;"></span></span><span class="v">1523 km</span></div>
+      <div class="bar-row"><span class="label">Iapetus</span><span class="track"><span class="fill" style="width: 27.9%;"></span></span><span class="v">1469 km</span></div>
+      <div class="bar-row"><span class="label">Charon</span><span class="track"><span class="fill" style="width: 23.0%;"></span></span><span class="v">1212 km</span></div>
+      <div class="bar-row"><span class="label">Enceladus</span><span class="track"><span class="fill" style="width: 9.6%;"></span></span><span class="v">504 km</span></div>
+      <div class="bar-row"><span class="label">Miranda</span><span class="track"><span class="fill" style="width: 8.9%;"></span></span><span class="v">471 km</span></div>
+      <div class="bar-row"><span class="label">Mimas</span><span class="track"><span class="fill" style="width: 7.5%;"></span></span><span class="v">396 km</span></div>
+      <div class="bar-row"><span class="label">Phobos</span><span class="track"><span class="fill" style="width: 0.4%;"></span></span><span class="v">22 km</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>O<span class="italic">rbita</span></h3><p>An interactive guide to the solar system.</p></div>
+    <div><h4>Planets</h4><ul><li><a href="mercury.html">Mercury</a></li><li><a href="venus.html">Venus</a></li><li><a href="earth.html">Earth</a></li><li><a href="mars.html">Mars</a></li><li><a href="jupiter.html">Jupiter</a></li><li><a href="saturn.html">Saturn</a></li><li><a href="uranus.html">Uranus</a></li><li><a href="neptune.html">Neptune</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="simulator.html">Simulator</a></li><li><a href="compare.html">Compare</a></li><li><a href="moons.html">Moons</a></li><li><a href="dwarfs.html">Dwarfs</a></li></ul></div>
+    <div><h4>Reference</h4><ul><li><a href="missions.html">Missions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 ORBITA</div><div>Moons · 290 known</div></div>
+</footer>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

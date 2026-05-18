@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — ORBITA</title>
+<meta name="description" content="About ORBITA — a free, ad-free, slowly maintained guide to the eight planets, with sources and credits.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050714'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0c14a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand"><span class="glyph"></span>ORBITA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="simulator.html">Simulator</a></li>
+    <li><a href="moons.html">Moons</a></li>
+    <li><a href="missions.html">Missions</a></li>
+    <li><a href="dwarfs.html">Dwarfs</a></li>
+    <li><a href="compare.html">Compare</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li style="position: relative;">
+      <input type="text" class="nav-search" placeholder="⌕ SEARCH">
+      <div class="search-results" role="listbox"></div>
+    </li>
+  </ul>
+</nav>
+
+<main class="about-page">
+
+  <div class="section-head left">
+    <div class="label">— Colophon · sources · credits</div>
+    <h2>About <span class="italic">ORBITA</span>.</h2>
+  </div>
+
+  <div class="prose">
+    <p>
+      ORBITA is a free, ad-free, slowly maintained guide to the eight planets of the Solar System and the things that live near them. There is no commercial intention behind it. There is no email list. There are no popups. The whole site is hand-built static HTML, CSS, and a small amount of JavaScript — no frameworks, no trackers, no bundler. It is deliberately small.
+    </p>
+
+    <p>
+      Many of the most beautiful images of the Solar System are public-domain releases from NASA, ESA, JAXA, ISRO, and other agencies. We have chosen not to include them. Instead, the planets, moons, and dwarfs are rendered procedurally in CSS and SVG — radial gradients, repeating linears, stacked pseudo-elements. This means the whole site loads in under a second on a slow connection, and the only things that ship over the wire are a few KB of HTML and three small fonts.
+    </p>
+
+    <p>
+      It also means everything looks <em>like</em> the planets without trying to be them. We think that is more honest than a mosaic of someone else's photographs.
+    </p>
+
+    <h2 id="sources">Where the <span class="italic">numbers</span> came from</h2>
+    <p>
+      Where a number appears on this site — distances, masses, periods, temperatures — it has been cross-checked against at least two of the following primary references:
+    </p>
+    <p>
+      <strong>NASA Planetary Fact Sheets</strong> (nssdc.gsfc.nasa.gov). The canonical numerical reference, updated as new measurements come in. The format hasn't changed since the 1990s and we hope it never does.
+    </p>
+    <p>
+      <strong>JPL Small-Body Database</strong> for asteroids, comets, and dwarf planets. Orbital elements at high precision, with epoch information.
+    </p>
+    <p>
+      <strong>IAU Working Group on Cartographic Coordinates and Rotational Elements</strong> for rotation periods, axial tilts, and pole positions. Reports published every three years or so.
+    </p>
+    <p>
+      <strong>ESA Planetary Science Archive</strong> for missions where ESA contributed.
+    </p>
+    <p>
+      Discoveries, mission histories, and notable observations were cross-referenced against the original announcement papers where possible, and against Wikipedia (which is impressively well-sourced for planetary science).
+    </p>
+
+    <h2>How the <span class="italic">simulator</span> works</h2>
+    <p>
+      The simulator solves Kepler's equation for each planet on every frame, in your browser, in JavaScript. The eccentric anomaly is solved iteratively (Newton-Raphson, seven iterations — plenty for an eccentricity below 0.3, which all planets satisfy). The true anomaly is then computed and the position projected onto the screen plane.
+    </p>
+    <p>
+      Distances are not to scale. Even on a logarithmic projection, Neptune at 30 AU dwarfs the inner planets at 1 AU. We applied an additional log compression so all eight orbits fit. This means the simulator is qualitatively, not quantitatively, accurate — the orbital periods, the eccentricities, the relative speeds, the precessions are all real; the absolute distances are not.
+    </p>
+    <p>
+      Astronomers who want a quantitatively accurate simulator should look at NASA's <em>Eyes on the Solar System</em> or JPL Horizons. Those are wonderful tools. Ours is for browsing.
+    </p>
+
+    <h2>Why the <span class="italic">eight</span>?</h2>
+    <p>
+      Eight is the current official count, established by the IAU in August 2006 when Pluto was reclassified. The reclassification is sometimes called controversial. It is largely not, among working planetary scientists; it is occasionally still controversial in the public imagination, where Pluto was beloved.
+    </p>
+    <p>
+      The actual reasoning is good. The IAU's definition of "planet" requires that the body have "cleared the neighbourhood around its orbit" of comparable bodies. Pluto has not — it is one of perhaps thousands of large Kuiper Belt objects. Treating it the same as the eight would mean adding Eris and several others as full planets, with more discoveries expected. The IAU drew a line. It seems sensible.
+    </p>
+    <p>
+      Pluto remains a fascinating place, and we have <a href="dwarfs.html#pluto">a page about it</a>.
+    </p>
+
+    <h2>Credits</h2>
+    <p>
+      Built with curiosity and a calm sort of love. Fonts: Fraunces (CTRL Type), Space Grotesk (Florian Karsten), JetBrains Mono (Philipp Nurullin). All open source. All beautiful.
+    </p>
+    <p>
+      Errors and corrections are welcome — find the source on <a href="https://github.com">GitHub</a> and open an issue, or just send a polite note. The first version of this site went live in 2024 and we update it irregularly when something interesting happens, which is roughly monthly.
+    </p>
+    <p>
+      The next update will be when BepiColombo enters Mercury orbit, in late 2026.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><h3>O<span class="italic">rbita</span></h3><p>An interactive guide to the solar system.</p></div>
+    <div><h4>Planets</h4><ul><li><a href="mercury.html">Mercury</a></li><li><a href="venus.html">Venus</a></li><li><a href="earth.html">Earth</a></li><li><a href="mars.html">Mars</a></li><li><a href="jupiter.html">Jupiter</a></li><li><a href="saturn.html">Saturn</a></li><li><a href="uranus.html">Uranus</a></li><li><a href="neptune.html">Neptune</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="simulator.html">Simulator</a></li><li><a href="compare.html">Compare</a></li><li><a href="moons.html">Moons</a></li><li><a href="dwarfs.html">Dwarfs</a></li></ul></div>
+    <div><h4>Reference</h4><ul><li><a href="missions.html">Missions</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="about.html">About</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2026 ORBITA</div><div>About · build 12.04</div></div>
+</footer>
+
+<script src="planet-data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
