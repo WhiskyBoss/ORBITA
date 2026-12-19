@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kavalan-whisky.github.io/ORBITA/sitemap.xml
+Sitemap: https://whiskyboss.github.io/ORBITA/sitemap.xml
